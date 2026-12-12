@@ -227,6 +227,7 @@ h1, h2, h3 { font-family: var(--font-title); line-height: 1.15; margin: 0; }
   background: var(--coffee); color: var(--paper);
 }
 .combo p { margin: 0; }
+.carta-link { text-align: center; margin: 2rem 0 0; }
 .combo .price { background: var(--mustard); }
 
 /* ---------- Dónde estamos ---------- */
@@ -251,7 +252,7 @@ h1, h2, h3 { font-family: var(--font-title); line-height: 1.15; margin: 0; }
 /* ---------- Redes ---------- */
 .social-grid {
   list-style: none; margin: 0; padding: 0;
-  display: grid; gap: 1rem; grid-template-columns: repeat(4, 1fr);
+  display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 260px)); justify-content: center;
 }
 .social-card {
   display: flex; flex-direction: column; align-items: center; text-align: center; gap: .35rem;
@@ -291,7 +292,6 @@ h1, h2, h3 { font-family: var(--font-title); line-height: 1.15; margin: 0; }
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
   .hero-art { display: none; }
-  .social-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 760px) {
   .nav-toggle { display: flex; }

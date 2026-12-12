@@ -71,25 +71,7 @@
     selectTab(next);
   });
 
-  /* ---------- Abierto / cerrado ahora ----------
-     PROVISIONAL: horario de ejemplo. Día 0 = domingo.
-     Formato: [apertura, cierre] en horas decimales (8.5 = 8:30). */
-  var HORARIO = {
-    0: [9, 14], 1: [8, 20], 2: [8, 20], 3: [8, 20], 4: [8, 20], 5: [8, 20], 6: [9, 14]
-  };
   var now = new Date();
-  var day = now.getDay();
-  var hour = now.getHours() + now.getMinutes() / 60;
-  var today = HORARIO[day];
-  var status = document.getElementById("open-status");
-  if (status) {
-    var isOpen = today && hour >= today[0] && hour < today[1];
-    status.textContent = isOpen ? "Abierto ahora" : "Cerrado ahora";
-    status.className = isOpen ? "open" : "closed";
-  }
-  document.querySelectorAll(".hours tr[data-days]").forEach(function (row) {
-    if (row.getAttribute("data-days").split(",").indexOf(String(day)) !== -1) row.classList.add("today");
-  });
 
   /* ---------- Año del pie ---------- */
   var year = document.getElementById("year");
