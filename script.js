@@ -71,6 +71,26 @@
     selectTab(next);
   });
 
+  /* ---------- Modo oscuro ---------- */
+  var root = document.documentElement;
+  var themeBtn = document.querySelector(".theme-toggle");
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  function setTheme(dark) {
+    if (dark) root.setAttribute("data-theme", "dark");
+    else root.removeAttribute("data-theme");
+    if (themeBtn) {
+      themeBtn.setAttribute("aria-pressed", String(dark));
+      themeBtn.setAttribute("aria-label", dark ? "Volver al modo claro" : "Activar modo oscuro");
+    }
+    if (themeMeta) themeMeta.setAttribute("content", dark ? "#1c1a18" : "#ffffff");
+  }
+  setTheme(root.getAttribute("data-theme") === "dark");
+  if (themeBtn) themeBtn.addEventListener("click", function () {
+    var dark = root.getAttribute("data-theme") !== "dark";
+    setTheme(dark);
+    try { localStorage.setItem("gdm-tema", dark ? "oscuro" : "claro"); } catch (e) {}
+  });
+
   var now = new Date();
 
   /* ---------- Año del pie ---------- */

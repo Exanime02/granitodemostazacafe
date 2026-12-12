@@ -32,7 +32,9 @@
     platos.forEach(function (p) {
       var li = crear('li');
       var texto = crear('div');
-      texto.appendChild(crear('h3', null, p.nombre));
+      var h3 = crear('h3');
+      h3.appendChild(crear('span', null, p.nombre));
+      texto.appendChild(h3);
       if (p.descripcion) texto.appendChild(crear('p', null, p.descripcion));
       li.appendChild(texto);
       if (p.precio != null) li.appendChild(crear('span', { 'class': 'price' }, precio(p.precio, moneda, p.suplemento)));
