@@ -363,23 +363,23 @@ h1, h2, h3 { font-family: var(--font-serif); line-height: 1.15; margin: 0; font-
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --white: #1c1a18;
-  --cream: #24211e;
+  --white: #313338;
+  --cream: #2b2d31;
   --sand: #7a5f4b;
-  --sand-soft: #332c26;
+  --sand-soft: #383a40;
   --sage: #b4bea9;
-  --taupe: #d3c9bd;
-  --taupe-price: #bcb1a4;
-  --text: #ece6de;
+  --taupe: #b5bac1;
+  --taupe-price: #a6adb6;
+  --text: #dbdee1;
   --shadow: 0 10px 28px -16px rgba(0, 0, 0, .8);
   --carta-verde: #b5c79e;
   --carta-precio: #d8c2a4;
 }
-[data-theme="dark"] .site-header { background: rgba(28, 26, 24, .94); }
+[data-theme="dark"] .site-header { background: rgba(43, 45, 49, .94); }
 [data-theme="dark"] .btn-primary:hover { background: #c9d2be; }
 [data-theme="dark"] :focus-visible { outline-color: #dbb89c; }
 [data-theme="dark"] .map-wrap iframe { filter: invert(.9) hue-rotate(180deg); }
-[data-theme="dark"] .site-footer { background: #2a2d27; color: #d8dbd2; }
+[data-theme="dark"] .site-footer { background: #1e1f22; color: #dbdee1; }
 [data-theme="dark"] .footer-tagline { color: #f3eee7; }
 
 .reviews { min-width: 0; }
