@@ -90,12 +90,13 @@
   if (track) {
     var count = document.getElementById("reviews-count");
     var total = track.children.length;
+    function step() { return track.children[1].offsetLeft - track.children[0].offsetLeft; }
     track.addEventListener("scroll", function () {
-      count.textContent = Math.round(track.scrollLeft / track.clientWidth) + 1 + " / " + total;
+      count.textContent = Math.round(track.scrollLeft / step()) + 1 + " / " + total;
     }, { passive: true });
     document.querySelectorAll(".reviews-btn").forEach(function (b) {
       b.addEventListener("click", function () {
-        track.scrollBy({ left: track.clientWidth * Number(b.dataset.dir) });
+        track.scrollBy({ left: step() * Number(b.dataset.dir) });
       });
     });
   }
