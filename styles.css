@@ -177,77 +177,129 @@ h1, h2, h3 { font-family: var(--font-serif); line-height: 1.15; margin: 0; font-
 }
 .section-sub { color: var(--taupe); margin: .4rem auto 0; max-width: 45ch; font-style: italic; }
 
-/* ---------- Carta ---------- */
+/* ---------- Carta (letra y colores de la carta en PDF) ---------- */
 .tabs {
-  display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap;
+  display: flex; gap: .4rem; justify-content: center; flex-wrap: wrap;
   margin-bottom: 2rem;
 }
 .tabs button {
   min-height: 46px;
-  padding: .55rem 1.15rem;
-  border: 1px solid var(--taupe-price); border-radius: 999px;
+  padding: .55rem 1.1rem;
+  border: 1px solid var(--sand); border-radius: 0;
   background: var(--white); color: var(--taupe);
-  font: 500 .85rem var(--font-serif);
-  letter-spacing: .12em; text-transform: uppercase;
+  font: 600 .82rem var(--font-serif);
+  letter-spacing: .18em; text-transform: uppercase;
   cursor: pointer;
-  transition: background .2s, border-color .2s, color .2s;
+  transition: background .2s, color .2s;
 }
-.tabs button:hover { background: var(--sand-soft); }
-.tabs button[aria-selected="true"] { background: var(--sand); border-color: var(--sand); color: var(--text); font-weight: 600; }
+.tabs button:hover { background: var(--sand-soft); color: var(--text); }
+.tabs button[aria-selected="true"] {
+  background: var(--sand); color: #111; font-weight: 700;
+  text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 2px;
+}
 
-.menu-panel { animation: fade .35s ease; }
+.menu-panel { animation: fade .35s ease; max-width: 880px; margin-inline: auto; }
 @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Banda de categoría: «PICOTEO Y MÁS» */
+.menu-band {
+  background: var(--sand);
+  color: #111;
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 3.4vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  text-align: center;
+  text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 2px;
+  padding: .55rem 1rem;
+  margin: 0 0 1.4rem;
+}
+
+/* Subtítulo caligráfico verde: «Nuestros montaditos», «Café y más» */
 .menu-section-title {
   font-family: var(--font-script);
   font-weight: 400;
   color: var(--sage);
-  font-size: clamp(1.7rem, 4vw, 2.1rem);
+  font-size: clamp(1.8rem, 4.2vw, 2.3rem);
   text-align: center;
   margin: 2rem 0 .6rem;
 }
 .menu-panel > .menu-section-title:first-child { margin-top: 0; }
+
 .menu-list {
   list-style: none; margin: 0 auto; padding: 0;
-  max-width: 880px;
   display: grid; gap: 0 3rem; grid-template-columns: 1fr 1fr;
 }
-.menu-list li { display: flex; align-items: baseline; gap: .5rem; padding: .6rem 0; }
+.menu-list li { display: flex; align-items: baseline; gap: .4rem; padding: .45rem 0; }
 .menu-list li > div { flex: 1 1 auto; min-width: 0; }
+/* Nombre en versales verde salvia, como «GILDA CLÁSICA» */
 .menu-list h3 {
-  display: flex; align-items: baseline; gap: .5rem;
+  display: flex; align-items: baseline; gap: .4rem;
+  font-family: var(--font-serif);
   font-size: 1rem; font-weight: 700;
-  color: var(--sage);
-  text-transform: uppercase; letter-spacing: .03em;
+  color: #5b654d; /* verde de los nombres del PDF */
+  text-transform: uppercase; letter-spacing: .02em;
 }
-/* Línea de puntos entre el nombre y el precio, como en el PDF */
+/* Puntos entre el nombre y el precio */
 .menu-list h3::after {
   content: "";
   flex: 1 1 1.5rem;
-  border-bottom: 2px dotted var(--line);
+  border-bottom: 2px dotted var(--taupe);
+  transform: translateY(-.25em);
 }
-.menu-list p { margin: .1rem 0 0; font-size: .92rem; color: var(--text); }
+/* Descripción en negro, entre paréntesis como en el PDF */
+.menu-list p { margin: .1rem 0 0; font-size: .95rem; color: var(--text); }
+.menu-list p::before { content: "("; }
+.menu-list p::after { content: ")"; }
 .price {
   flex: none;
   font-family: var(--font-serif);
-  font-weight: 600; font-variant-numeric: tabular-nums lining-nums;
-  color: var(--taupe-price);
+  font-weight: 700; font-variant-numeric: tabular-nums oldstyle-nums;
+  color: #857563; /* precio del PDF */
   white-space: nowrap;
 }
-.menu-note { text-align: center; color: var(--taupe); font-style: italic; font-size: .95rem; margin: 1.5rem 0 0; }
-.combo {
-  max-width: 880px; margin: 2.5rem auto 0;
-  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
-  padding: 1.1rem 1.5rem;
+
+/* Notas en caja de borde fino: «Todos los días hasta las 12:00h», suplementos */
+.menu-note {
+  display: table;
+  margin: 1.5rem auto 0;
+  padding: .45rem 1.1rem;
   border: 1px solid var(--taupe-price);
-  border-radius: var(--radius);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: .95rem;
+  text-align: center;
+}
+
+/* Caja destacada: «MENÚ DESAYUNO: (Café o infusión + …)  2,80€» */
+.combo {
+  margin: 2.5rem auto 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1rem 1.4rem;
+  border: 1px solid var(--taupe-price);
+  border-radius: 10px;
+  box-shadow: 0 2px 0 var(--taupe-price);
   background: var(--white);
 }
-.combo p { margin: 0; }
-.combo strong { color: var(--sage); text-transform: uppercase; letter-spacing: .04em; }
+.combo p { margin: 0; font-size: 1.15rem; color: var(--text); }
+.combo strong {
+  display: block;
+  color: #5b654d; font-weight: 700;
+  font-size: 1.35rem; text-transform: uppercase; letter-spacing: .02em;
+}
+.combo span:not(.price)::before { content: "("; }
+.combo span:not(.price)::after { content: ")"; }
 .combo .price {
-  font-size: 1.6rem; font-weight: 700; color: var(--brown);
-  background: var(--sand); border: 2px solid var(--brown);
-  padding: .1rem .8rem; border-radius: 6px; letter-spacing: .04em;
+  font-size: 1.9rem; font-weight: 700; color: #7d6446;
+  background: var(--sand);
+  border: 3px double var(--taupe);
+  padding: .15rem .8rem; border-radius: 4px; letter-spacing: .08em;
+  font-variant-numeric: lining-nums;
+}
+.menu-panel > .menu-note:first-child { margin: 0 auto 1.2rem; }
+@media (max-width: 560px) {
+  .combo { flex-wrap: wrap; justify-content: center; text-align: center; }
 }
 .carta-link { text-align: center; margin: 2rem 0 0; }
 

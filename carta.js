@@ -60,10 +60,21 @@
 
       var panel = crear('div', { 'class': 'menu-panel', role: 'tabpanel', id: 'cat-' + id, 'aria-labelledby': 'tab-' + id });
       if (!activa) panel.hidden = true;
+      // Banda con el nombre de la categoría, como en el PDF (solo en la carta completa).
+      if (!resumen) panel.appendChild(crear('h2', { 'class': 'menu-band' }, cat.nombre));
       if (cat.nota) panel.appendChild(crear('p', { 'class': 'menu-note' }, cat.nota));
       if (cat.destacado && !resumen) {
         var combo = crear('div', { 'class': 'combo' });
-        combo.appendChild(crear('p', null, cat.destacado.texto));
+        // «Título: detalle» → título en versales verdes y detalle debajo, como la caja del PDF.
+        var partes = String(cat.destacado.texto).split(':');
+        var textoCombo = crear('p');
+        if (partes.length > 1) {
+          textoCombo.appendChild(crear('strong', null, partes.shift().trim() + ':'));
+          textoCombo.appendChild(crear('span', null, partes.join(':').trim()));
+        } else {
+          textoCombo.textContent = cat.destacado.texto;
+        }
+        combo.appendChild(textoCombo);
         combo.appendChild(crear('span', { 'class': 'price' }, precio(cat.destacado.precio, moneda)));
         panel.appendChild(combo);
       }

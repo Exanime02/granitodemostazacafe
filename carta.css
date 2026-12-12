@@ -1,7 +1,7 @@
 /* Página de la carta completa (carta/). Colores y letras vienen de styles.css. */
 .carta-page { padding-top: calc(var(--header-h) + 2rem); }
 .carta-page .section-sub { text-align: center; }
-.menu-panel > .menu-note:first-child { margin: 0 0 1.2rem; }
+.menu-panel > .menu-note { margin: 0 auto 1.4rem; }
 .menu-panel .menu-list + .menu-note { margin-top: 1rem; }
-.menu-panel > .combo { margin: 0 auto 1.5rem; max-width: 880px; }
+.menu-panel > .combo { margin: 0 auto 1.8rem; }
 .nav-links a[aria-current="page"] { font-weight: 600; }
