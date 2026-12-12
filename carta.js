@@ -1,6 +1,3 @@
-// Pinta la carta leyendo carta.json. Para cambiar platos o precios, edita solo carta.json.
-// Usa el mismo marcado que styles.css (pestañas .tabs + .menu-panel); las pestañas las gestiona script.js.
-// En la página principal, si #carta-contenido tiene data-resumen, solo muestra los primeros platos de cada categoría.
 (function () {
   var contenedor = document.getElementById('carta-contenido');
   if (!contenedor) return;
@@ -62,12 +59,10 @@
 
       var panel = crear('div', { 'class': 'menu-panel', role: 'tabpanel', id: 'cat-' + id, 'aria-labelledby': 'tab-' + id });
       if (!activa) panel.hidden = true;
-      // Banda con el nombre de la categoría, como en el PDF (solo en la carta completa).
       if (!resumen) panel.appendChild(crear('h2', { 'class': 'menu-band' }, cat.nombre));
       if (cat.nota) panel.appendChild(crear('p', { 'class': 'menu-note' }, cat.nota));
       if (cat.destacado && !resumen) {
         var combo = crear('div', { 'class': 'combo' });
-        // «Título: detalle» → título en versales verdes y detalle debajo, como la caja del PDF.
         var partes = String(cat.destacado.texto).split(':');
         var textoCombo = crear('p');
         if (partes.length > 1) {
@@ -83,7 +78,6 @@
 
       var secciones = cat.secciones || [{ platos: cat.platos || [] }];
       if (resumen) {
-        // Resumen: los primeros platos con precio de toda la categoría, sin subtítulos.
         var todos = [];
         secciones.forEach(function (s) {
           (s.platos || []).forEach(function (p) { if (p.precio != null && !p.suplemento) todos.push(p); });
@@ -111,7 +105,6 @@
     })
     .then(pintar)
     .catch(function (err) {
-      // Si falla (p. ej. abriendo el archivo con doble clic, sin servidor), se queda la carta escrita en el HTML.
       console.error('No se pudo cargar la carta:', err);
       var aviso = contenedor.getAttribute('data-error');
       if (aviso) {

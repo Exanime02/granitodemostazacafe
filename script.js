@@ -1,8 +1,6 @@
-/* Granito de Mostaza · interacción básica (sin dependencias) */
 (function () {
   "use strict";
 
-  /* ---------- Menú móvil ---------- */
   var toggle = document.querySelector(".nav-toggle");
   var links = document.getElementById("menu");
   function closeMenu() {
@@ -19,7 +17,6 @@
   links.addEventListener("click", function (e) { if (e.target.closest("a")) closeMenu(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
 
-  /* ---------- Cabecera, enlace activo y botón "arriba" ---------- */
   var header = document.querySelector(".site-header");
   var toTop = document.querySelector(".to-top");
   function onScroll() {
@@ -43,9 +40,6 @@
     document.querySelectorAll("main section[id]").forEach(function (s) { observer.observe(s); });
   }
 
-  /* ---------- Pestañas de la carta ----------
-     Usa delegación para seguir funcionando si la carta
-     se vuelve a generar dentro de #carta-contenido. */
   var carta = document.getElementById("carta");
   function selectTab(tab) {
     var list = tab.closest('[role="tablist"]');
@@ -71,7 +65,6 @@
     selectTab(next);
   });
 
-  /* ---------- Modo oscuro ---------- */
   var root = document.documentElement;
   var themeBtn = document.querySelector(".theme-toggle");
   var themeMeta = document.querySelector('meta[name="theme-color"]');
@@ -93,7 +86,6 @@
 
   var now = new Date();
 
-  /* ---------- Año del pie ---------- */
   var year = document.getElementById("year");
   if (year) year.textContent = now.getFullYear();
 })();
