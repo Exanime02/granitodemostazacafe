@@ -1,8 +1,8 @@
 :root {
-  --white: #ffffff;
-  --cream: #fbf8f4;
+  --white: #f1e3d6;
+  --cream: #f1e3d6;
   --sand: #dbb89c;
-  --sand-soft: #f1e3d6;
+  --sand-soft: #e7d3c0;
   --sage: #5d6258;
   --taupe: #6c6459;
   --taupe-price: #756d63;
@@ -55,7 +55,7 @@ h1, h2, h3 { font-family: var(--font-serif); line-height: 1.15; margin: 0; font-
 
 .site-header {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(255, 255, 255, .94);
+  background: rgba(241, 227, 214, .94);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid transparent;
