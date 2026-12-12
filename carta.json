@@ -4,7 +4,7 @@
   "categorias": [
     {
       "nombre": "Desayunos",
-      "nota": "Todos los días hasta las 12:00h",
+      "nota": "Todos los días de 9:00 a 12:00",
       "destacado": { "texto": "Menú desayuno: café o infusión + bollería o tostada", "precio": 2.80 },
       "secciones": [
         {
@@ -116,7 +116,7 @@
     },
     {
       "nombre": "Dulces",
-      "destacado": { "texto": "Merienda Granito: café o infusión + bollería dulce (de 17h a 20h)", "precio": 3.90 },
+      "destacado": { "texto": "Merienda Granito: café o infusión + bollería dulce (lunes a sábado, de 17:00 a 20:00)", "precio": 3.90 },
       "secciones": [
         {
           "titulo": "Bendito antojo",
