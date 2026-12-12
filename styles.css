@@ -20,6 +20,7 @@
   --shadow: 0 10px 28px -16px rgba(60, 45, 30, .35);
   --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-script: "Parisienne", "Brush Script MT", cursive;
+  --font-type: "Special Elite", "Courier New", Courier, monospace;
   --header-h: 68px;
   /* Alias de la paleta anterior (los usa carta.css) */
   --font-title: var(--font-serif);
@@ -88,7 +89,7 @@ h1, h2, h3 { font-family: var(--font-serif); line-height: 1.15; margin: 0; font-
 .nav { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; }
 .brand {
   display: inline-flex; align-items: center; gap: .6rem;
-  font-family: var(--font-serif); font-weight: 600; font-size: 1.35rem;
+  font-family: var(--font-type); font-weight: 400; font-size: 1.3rem;
   color: var(--taupe); text-decoration: none; line-height: 1;
 }
 .brand img { width: auto; height: 44px; }
@@ -122,8 +123,9 @@ h1, h2, h3 { font-family: var(--font-serif); line-height: 1.15; margin: 0; font-
 }
 .hero-logo { width: 130px; height: auto; margin: 0 auto 1rem; }
 .wordmark {
-  font-size: clamp(2.8rem, 8vw, 4.4rem);
-  font-weight: 600; line-height: .95;
+  font-family: var(--font-type);
+  font-size: clamp(2.6rem, 8vw, 4.2rem);
+  font-weight: 400; line-height: 1;
   color: var(--taupe);
 }
 .wordmark span { font-size: .55em; vertical-align: .55em; }
