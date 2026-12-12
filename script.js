@@ -96,7 +96,8 @@
     }, { passive: true });
     document.querySelectorAll(".reviews-btn").forEach(function (b) {
       b.addEventListener("click", function () {
-        track.scrollBy({ left: step() * Number(b.dataset.dir) });
+        var i = (Math.round(track.scrollLeft / step()) + Number(b.dataset.dir) + total) % total;
+        track.scrollTo({ left: step() * i });
       });
     });
   }
