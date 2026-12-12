@@ -1,0 +1,251 @@
+{
+  "_ayuda": "Para cambiar la carta edita solo este archivo. Precios en euros con punto decimal (2.80). Si un plato no lleva precio, quita la línea de precio. \"suplemento\": true muestra el precio como +1,00 €.",
+  "moneda": "€",
+  "categorias": [
+    {
+      "nombre": "Desayunos",
+      "nota": "Todos los días hasta las 12:00h",
+      "destacado": { "texto": "Menú desayuno: café o infusión + bollería o tostada", "precio": 2.80 },
+      "secciones": [
+        {
+          "titulo": "1. Menú bollería",
+          "platos": [
+            { "nombre": "Café o infusión + bollería", "descripcion": "Croissant de mantequilla, donut glacé, napolitana de chocolate o bizcocho casero.", "precio": 2.80 },
+            { "nombre": "Añade tu sirope", "descripcion": "Chocolate Nestlé extrafino, chocolate blanco, pistacho, toffee, Nutella o Nocilla blanca.", "precio": 1.00, "suplemento": true },
+            { "nombre": "Añade tus toppings", "descripcion": "Galleta tipo Lotus, Kit Kat, Chips Ahoy o cookies choco.", "precio": 0.80, "suplemento": true }
+          ]
+        },
+        {
+          "titulo": "2. Menú tostada",
+          "platos": [
+            { "nombre": "Café o infusión clásica + media tostada", "descripcion": "Pan normal o integral con AOVE, tomate, mantequilla o queso crema.", "precio": 2.80 }
+          ]
+        },
+        {
+          "titulo": "Personaliza tu tostada",
+          "platos": [
+            { "nombre": "Pan de cereales", "precio": 0.50, "suplemento": true },
+            { "nombre": "Pavo o york", "precio": 1.00, "suplemento": true },
+            { "nombre": "Queso curado o fresco", "precio": 1.00, "suplemento": true },
+            { "nombre": "Aguacate", "precio": 1.50, "suplemento": true },
+            { "nombre": "Jamón serrano", "precio": 1.50, "suplemento": true },
+            { "nombre": "Huevo revuelto", "precio": 1.50, "suplemento": true },
+            { "nombre": "Atún", "precio": 1.50, "suplemento": true },
+            { "nombre": "Salmón ahumado", "precio": 2.00, "suplemento": true }
+          ]
+        },
+        {
+          "titulo": "3. Bocado divino",
+          "platos": [
+            { "nombre": "Bocado divino", "descripcion": "Café o infusión clásica + yogur griego, granola y fruta.", "precio": 5.90 }
+          ]
+        },
+        {
+          "titulo": "Completa tu desayuno",
+          "platos": [
+            { "nombre": "Zumo de naranja 150 ml", "precio": 2.00, "suplemento": true },
+            { "nombre": "Mini granola con fruta", "precio": 2.50, "suplemento": true },
+            { "nombre": "Zumo + mini granola", "precio": 4.00, "suplemento": true },
+            { "nombre": "Bebida vegetal", "precio": 0.40, "suplemento": true },
+            { "nombre": "Matcha", "precio": 1.00, "suplemento": true },
+            { "nombre": "Infusión premium", "precio": 1.00, "suplemento": true }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Picoteo",
+      "secciones": [
+        {
+          "titulo": "Picoteo y más",
+          "platos": [
+            { "nombre": "Gilda clásica", "precio": 2.00 },
+            { "nombre": "Gilda con queso", "precio": 2.20 },
+            { "nombre": "Gilda con cecina", "precio": 2.50 },
+            { "nombre": "Pincho de tortilla", "precio": 2.90 },
+            { "nombre": "Marinera", "descripcion": "Dos rosquillas con ensaladilla rusa y anchoa.", "precio": 3.90 },
+            { "nombre": "Ensaladilla rusa casera", "precio": 3.90 },
+            { "nombre": "Queso fresco con anchoa", "precio": 4.00 },
+            { "nombre": "Magro con tomate", "precio": 4.90 },
+            { "nombre": "Patatas chips, agritos y aceitunas", "precio": 6.50 },
+            { "nombre": "Tabla La Encurtida", "descripcion": "Fuet, queso, aceitunas, pepinillos, picos de pan con aliño de aceite, especias y mostaza.", "precio": 9.50 },
+            { "nombre": "Tabla La Ibérica", "descripcion": "Jamón serrano, lomo, queso curado, mix de aceitunas, almendras fritas, patatas chips y picos de pan.", "precio": 14.90 }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Briochitos y montaditos",
+      "secciones": [
+        {
+          "titulo": "Briochitos",
+          "platos": [
+            { "nombre": "Pan brioche Mixto", "descripcion": "York y queso fundido con patatas chips.", "precio": 6.50 },
+            { "nombre": "Pan brioche Chicken", "descripcion": "Tiras de pollo marinadas con miel y mostaza, queso fundido y mezclum con patatas chips.", "precio": 7.90 },
+            { "nombre": "Pan brioche Porky", "descripcion": "Pulled pork, cebolla caramelizada, queso fundido y mezclum con patatas chips.", "precio": 7.90 }
+          ]
+        },
+        {
+          "titulo": "Mostacitos · Los de siempre",
+          "platos": [
+            { "nombre": "1. El Mixto", "descripcion": "Jamón york o pavo y queso fundido.", "precio": 2.70 },
+            { "nombre": "2. El Catalán", "descripcion": "Jamón serrano, tomate rallado y aceite.", "precio": 2.80 },
+            { "nombre": "3. El Tortillero", "descripcion": "Tortilla de patata con mayonesa.", "precio": 2.80 },
+            { "nombre": "4. El Vegetal", "descripcion": "Atún, huevo duro, mayonesa y mezclum.", "precio": 3.00 }
+          ]
+        },
+        {
+          "titulo": "Mostacitos · Los mediterráneos",
+          "platos": [
+            { "nombre": "5. El Italiano", "descripcion": "Queso fresco, tomates cherry y pesto verde.", "precio": 3.50 },
+            { "nombre": "6. El César", "descripcion": "Pollo en tiras, mezclum, dados de queso y salsa césar.", "precio": 3.80 },
+            { "nombre": "7. El Avocado Chicken", "descripcion": "Pollo en tiras, aguacate, mezclum y queso crema.", "precio": 3.80 },
+            { "nombre": "8. El Nórdico", "descripcion": "Salmón ahumado, queso crema y aguacate.", "precio": 3.80 }
+          ]
+        },
+        {
+          "titulo": "Mostacitos · Los gourmet",
+          "platos": [
+            { "nombre": "9. El Cabrito", "descripcion": "Rulo de cabra y cebolla caramelizada.", "precio": 3.80 },
+            { "nombre": "10. El Manchego", "descripcion": "Lomo de cebo, queso curado y cebolla caramelizada.", "precio": 3.80 },
+            { "nombre": "11. El Alicantino", "descripcion": "Mojama y tomate rallado.", "precio": 3.80 },
+            { "nombre": "12. El Cantábrico", "descripcion": "Anchoas, queso crema y tomates cherry.", "precio": 3.80 }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Dulces",
+      "destacado": { "texto": "Merienda Granito: café o infusión + bollería dulce (de 17h a 20h)", "precio": 3.90 },
+      "secciones": [
+        {
+          "titulo": "Bendito antojo",
+          "platos": [
+            { "nombre": "Gofre Mostaza", "descripcion": "Gofre caliente con 2 siropes, topping dulce, fruta y nata.", "precio": 6.90 },
+            { "nombre": "Pancakes", "descripcion": "Torre de 3 pancakes con 2 siropes, topping dulce, fruta y nata.", "precio": 7.90 },
+            { "nombre": "Tartas", "descripcion": "Selección de tartas artesanas (consulta nuestra variedad): carrot cake, apple pie, brownie de chocolate con helado de vainilla, tarta de turrón, etc.", "precio": 5.20 }
+          ],
+          "nota": "Siropes: caramelo, toffee, chocolate blanco, Nocilla blanca, chocolate Nestlé extrafino, Nutella, pistacho o frutos rojos. Toppings: Chips Ahoy, Kit Kat, Huesitos, Lotus o virutas tres chocolates."
+        },
+        {
+          "titulo": "Bollería dulce",
+          "platos": [
+            { "nombre": "Dónuts mini" },
+            { "nombre": "Donuts maxi" },
+            { "nombre": "Ensaimada" },
+            { "nombre": "Cookies XL" },
+            { "nombre": "Muffins" },
+            { "nombre": "Napolitana de chocolate" },
+            { "nombre": "Croissant" },
+            { "nombre": "Croissant relleno a tu elección" },
+            { "nombre": "Bizcocho casero" }
+          ]
+        },
+        {
+          "titulo": "Bollería salada",
+          "platos": [
+            { "nombre": "Pan pizza de tomate, york y queso" },
+            { "nombre": "Empanadillas" },
+            { "nombre": "Croissant de york y queso" }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Bebidas calientes",
+      "secciones": [
+        {
+          "titulo": "Café y más",
+          "platos": [
+            { "nombre": "Café solo", "precio": 1.50 },
+            { "nombre": "Americano", "precio": 1.60 },
+            { "nombre": "Cortado", "precio": 1.60 },
+            { "nombre": "Bombón", "precio": 1.90 },
+            { "nombre": "Café con leche", "precio": 2.00 },
+            { "nombre": "Leche manchada", "precio": 2.00 },
+            { "nombre": "Cappuccino", "precio": 2.60 },
+            { "nombre": "Cappuccino XL", "precio": 3.20 },
+            { "nombre": "Matcha latte", "precio": 3.30 },
+            { "nombre": "Chai latte", "precio": 3.30 },
+            { "nombre": "ColaCao", "precio": 2.20 },
+            { "nombre": "Leche", "precio": 1.60 }
+          ],
+          "nota": "Suplementos: bebida vegetal +0,40 € · doble carga +0,80 €"
+        },
+        {
+          "titulo": "Cafés de especialidad",
+          "platos": [
+            { "nombre": "Café cacao", "precio": 3.20 },
+            { "nombre": "Café choco blanco", "precio": 3.20 },
+            { "nombre": "Latte vainilla s/a", "precio": 3.10 },
+            { "nombre": "Café caramelo", "precio": 3.20 },
+            { "nombre": "Latte turrón", "precio": 3.30 }
+          ],
+          "nota": "Suplementos: bebida vegetal +0,40 € · doble carga +0,80 €"
+        },
+        {
+          "titulo": "Cafés y un toque",
+          "platos": [
+            { "nombre": "El Mostacín", "descripcion": "Con licor 43.", "precio": 4.10 },
+            { "nombre": "El Alicantino", "descripcion": "Con licor de turrón artesano.", "precio": 4.10 },
+            { "nombre": "El Irlandés", "descripcion": "Con whisky.", "precio": 3.90 },
+            { "nombre": "El Cremoso", "descripcion": "Con Baileys.", "precio": 4.10 }
+          ]
+        },
+        {
+          "titulo": "Infusiones",
+          "platos": [
+            { "nombre": "Matcha", "precio": 2.50 },
+            { "nombre": "Chai", "precio": 2.50 },
+            { "nombre": "Clásicas", "descripcion": "Té verde, té negro, té rojo, frutas del bosque, poleo-menta o manzanilla.", "precio": 2.00 },
+            { "nombre": "Premium", "descripcion": "China imperial (té rojo e hinojo), Kalahari (rooibos y cacao), Katmandú (melisa y tila), Matrioska (infusión de frutos), Tuareg (té verde, menta y hierbabuena) o Taj Mahal (té negro, té verde y canela).", "precio": 2.80 }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Bebidas frías",
+      "secciones": [
+        {
+          "titulo": "Zumos y más",
+          "platos": [
+            { "nombre": "Zumo natural de naranja", "precio": 3.40 },
+            { "nombre": "Zumo de melocotón o piña", "precio": 1.60 },
+            { "nombre": "Choleck", "precio": 2.50 }
+          ]
+        },
+        {
+          "titulo": "Refrescos, cerveza y agua",
+          "platos": [
+            { "nombre": "Refrescos (350 ml)", "descripcion": "Coca-Cola, Coca-Cola Zero, Fanta Limón, Fanta Naranja, Aquarius Limón, Fuze Tea o Tónica.", "precio": 2.20 },
+            { "nombre": "Energéticas (500 ml)", "descripcion": "Monster blanco.", "precio": 2.50 },
+            { "nombre": "Cervezas (250 ml)", "descripcion": "Mahou, Alhambra (20 cl), Heineken, Estrella Galicia, Estrella Galicia s/g, Estrella Galicia 0,0 o Radler.", "precio": 2.50 },
+            { "nombre": "Agua (50 cl)", "precio": 1.50 },
+            { "nombre": "Agua con gas", "precio": 2.40 },
+            { "nombre": "Vermouth preparado", "descripcion": "Blanco o rojo.", "precio": 4.00 }
+          ]
+        },
+        {
+          "titulo": "Combinados",
+          "platos": [
+            { "nombre": "Seagram's Dry Gin", "precio": 6.00 },
+            { "nombre": "Ron Barceló", "precio": 6.00 },
+            { "nombre": "Ballantine's", "precio": 6.00 },
+            { "nombre": "Puerto de Indias", "precio": 6.00 },
+            { "nombre": "Licor 43", "precio": 6.00 },
+            { "nombre": "Baileys con hielo", "precio": 5.00 }
+          ]
+        },
+        {
+          "titulo": "Chupitos",
+          "platos": [
+            { "nombre": "Tequila de fresa", "precio": 2.00 },
+            { "nombre": "Licor de pistacho", "precio": 2.00 },
+            { "nombre": "Licor de hierbas", "precio": 2.00 },
+            { "nombre": "Licor de turrón artesano", "precio": 2.00 }
+          ]
+        }
+      ]
+    }
+  ]
+}
