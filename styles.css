@@ -178,6 +178,13 @@ h1, h2, h3 { font-family: var(--font-serif); line-height: 1.15; margin: 0; font-
 .section-sub { color: var(--taupe); margin: .4rem auto 0; max-width: 45ch; font-style: italic; }
 
 /* ---------- Carta (letra y colores de la carta en PDF) ---------- */
+/* Colores de la carta en variables para poder ajustarlos (p. ej. en modo oscuro). */
+:root {
+  --carta-verde: #3f4d33;      /* verde del PDF, oscurecido para que se lea bien sobre blanco */
+  --carta-precio: #6b5a45;     /* marrón de los precios */
+  --carta-caja-fondo: #dbb89c; /* recuadro del precio del menú */
+  --carta-caja-texto: #4a3722;
+}
 .tabs {
   display: flex; gap: .4rem; justify-content: center; flex-wrap: wrap;
   margin-bottom: 2rem;
@@ -220,7 +227,7 @@ h1, h2, h3 { font-family: var(--font-serif); line-height: 1.15; margin: 0; font-
 .menu-section-title {
   font-family: var(--font-script);
   font-weight: 400;
-  color: var(--sage);
+  color: var(--carta-verde);
   font-size: clamp(1.8rem, 4.2vw, 2.3rem);
   text-align: center;
   margin: 2rem 0 .6rem;
@@ -238,7 +245,7 @@ h1, h2, h3 { font-family: var(--font-serif); line-height: 1.15; margin: 0; font-
   display: flex; align-items: baseline; gap: .4rem;
   font-family: var(--font-serif);
   font-size: 1rem; font-weight: 700;
-  color: #5b654d; /* verde de los nombres del PDF */
+  color: var(--carta-verde);
   text-transform: uppercase; letter-spacing: .02em;
 }
 /* Puntos entre el nombre y el precio */
@@ -256,7 +263,7 @@ h1, h2, h3 { font-family: var(--font-serif); line-height: 1.15; margin: 0; font-
   flex: none;
   font-family: var(--font-serif);
   font-weight: 700; font-variant-numeric: tabular-nums oldstyle-nums;
-  color: #857563; /* precio del PDF */
+  color: var(--carta-precio);
   white-space: nowrap;
 }
 
@@ -285,15 +292,16 @@ h1, h2, h3 { font-family: var(--font-serif); line-height: 1.15; margin: 0; font-
 .combo p { margin: 0; font-size: 1.15rem; color: var(--text); }
 .combo strong {
   display: block;
-  color: #5b654d; font-weight: 700;
+  color: var(--carta-verde); font-weight: 700;
   font-size: 1.35rem; text-transform: uppercase; letter-spacing: .02em;
 }
 .combo span:not(.price)::before { content: "("; }
 .combo span:not(.price)::after { content: ")"; }
 .combo .price {
-  font-size: 1.9rem; font-weight: 700; color: #7d6446;
-  background: var(--sand);
-  border: 3px double var(--taupe);
+  font-size: 1.9rem; font-weight: 700;
+  color: var(--carta-caja-texto);
+  background: var(--carta-caja-fondo);
+  border: 3px double var(--carta-caja-texto);
   padding: .15rem .8rem; border-radius: 4px; letter-spacing: .08em;
   font-variant-numeric: lining-nums;
 }
