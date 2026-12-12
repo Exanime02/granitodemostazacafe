@@ -116,7 +116,7 @@
       visor.querySelector(".visor-prev").hidden = photos.length < 2;
       visor.querySelector(".visor-next").hidden = photos.length < 2;
     }
-    document.querySelectorAll(".review-photos img").forEach(function (img) {
+    document.querySelectorAll(".review-photos img, .galeria img").forEach(function (img) {
       img.addEventListener("click", function () {
         photos = Array.prototype.slice.call(img.parentNode.querySelectorAll("img"));
         show(photos.indexOf(img));
