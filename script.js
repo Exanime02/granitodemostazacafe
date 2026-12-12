@@ -75,7 +75,7 @@
       themeBtn.setAttribute("aria-pressed", String(dark));
       themeBtn.setAttribute("aria-label", dark ? "Volver al modo claro" : "Activar modo oscuro");
     }
-    if (themeMeta) themeMeta.setAttribute("content", dark ? "#1c1a18" : "#ffffff");
+    if (themeMeta) themeMeta.setAttribute("content", dark ? "#1c1a18" : "#f1e3d6");
   }
   setTheme(root.getAttribute("data-theme") === "dark");
   if (themeBtn) themeBtn.addEventListener("click", function () {
