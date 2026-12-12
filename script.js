@@ -119,11 +119,25 @@
         photos = Array.prototype.slice.call(img.parentNode.querySelectorAll("img"));
         show(photos.indexOf(img));
         visor.showModal();
+        big.decode().catch(function () {}).then(function () {
+          big.animate([{ transform: fromThumb() }, { transform: "none" }], { duration: 300, easing: "ease-out" });
+          visor.animate([{ backgroundColor: "rgba(20, 18, 16, 0)" }, {}], { duration: 300 });
+        });
       });
     });
+    function fromThumb() {
+      var a = photos[current].getBoundingClientRect();
+      var b = big.getBoundingClientRect();
+      return "translate(" + (a.left + a.width / 2 - b.left - b.width / 2) + "px," + (a.top + a.height / 2 - b.top - b.height / 2) + "px) scale(" + a.width / b.width + ")";
+    }
+    function closeVisor() {
+      big.animate([{ transform: "none" }, { transform: fromThumb() }], { duration: 250, easing: "ease-in" });
+      visor.animate([{}, { backgroundColor: "rgba(20, 18, 16, 0)" }], { duration: 250 }).onfinish = function () { visor.close(); };
+    }
+    visor.addEventListener("cancel", function (e) { e.preventDefault(); closeVisor(); });
     visor.addEventListener("click", function (e) {
       if (e.target.dataset.dir) show(current + Number(e.target.dataset.dir));
-      else if (e.target !== big) visor.close();
+      else if (e.target !== big) closeVisor();
     });
     visor.addEventListener("keydown", function (e) {
       if (e.key === "ArrowRight") show(current + 1);
