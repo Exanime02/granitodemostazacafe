@@ -68,7 +68,6 @@
     </section>
 
     <!-- ===================== CARTA ===================== -->
-    <!-- PROVISIONAL: toda la carta y los precios son de ejemplo -->
     <section class="section" id="carta">
       <div class="container">
         <header class="section-head">
@@ -76,60 +75,63 @@
           <h2>¿Qué te apetece hoy?</h2>
         </header>
 
-        <!-- El contenido de la carta puede generarse desde carta.json; mientras tanto, HTML estático -->
-        <div id="carta-contenido">
+        <!-- Resumen de la carta. Se genera solo desde carta.json (carta.js); este HTML es solo respaldo.
+             Para cambiar platos o precios edita carta.json, no este bloque. -->
+        <div id="carta-contenido" data-carta="carta.json" data-resumen="4">
         <div class="tabs" role="tablist" aria-label="Categorías de la carta">
-          <button role="tab" aria-selected="true" aria-controls="cat-cafes" id="tab-cafes">☕ Cafés</button>
-          <button role="tab" aria-selected="false" aria-controls="cat-bebidas" id="tab-bebidas" tabindex="-1">🍵 Otras bebidas</button>
-          <button role="tab" aria-selected="false" aria-controls="cat-dulce" id="tab-dulce" tabindex="-1">🥐 Dulce</button>
-          <button role="tab" aria-selected="false" aria-controls="cat-salado" id="tab-salado" tabindex="-1">🥪 Salado</button>
+          <button type="button" role="tab" id="tab-desayunos-0" aria-selected="true" aria-controls="cat-desayunos-0" tabindex="0">Desayunos</button>
+          <button type="button" role="tab" id="tab-picoteo-1" aria-selected="false" aria-controls="cat-picoteo-1" tabindex="-1">Picoteo</button>
+          <button type="button" role="tab" id="tab-briochitos-y-montaditos-2" aria-selected="false" aria-controls="cat-briochitos-y-montaditos-2" tabindex="-1">Briochitos y montaditos</button>
+          <button type="button" role="tab" id="tab-dulces-3" aria-selected="false" aria-controls="cat-dulces-3" tabindex="-1">Dulces</button>
+          <button type="button" role="tab" id="tab-bebidas-calientes-4" aria-selected="false" aria-controls="cat-bebidas-calientes-4" tabindex="-1">Bebidas calientes</button>
+          <button type="button" role="tab" id="tab-bebidas-frias-5" aria-selected="false" aria-controls="cat-bebidas-frias-5" tabindex="-1">Bebidas frías</button>
         </div>
-
-        <div class="menu-panel" role="tabpanel" id="cat-cafes" aria-labelledby="tab-cafes">
+        <div class="menu-panel" role="tabpanel" id="cat-desayunos-0" aria-labelledby="tab-desayunos-0">
+          <p class="menu-note">Todos los días hasta las 12:00h</p>
           <ul class="menu-list">
-            <li><div><h3>Espresso</h3><p>Corto e intenso.</p></div><span class="price">1,40 €</span></li>
-            <li><div><h3>Cortado</h3><p>Espresso con un toque de leche.</p></div><span class="price">1,50 €</span></li>
-            <li><div><h3>Café con leche</h3><p>El de siempre, bien hecho.</p></div><span class="price">1,70 €</span></li>
-            <li><div><h3>Capuchino</h3><p>Con espuma cremosa y cacao.</p></div><span class="price">2,20 €</span></li>
-            <li><div><h3>Flat white</h3><p>Doble espresso y leche sedosa.</p></div><span class="price">2,60 €</span></li>
-            <li><div><h3>Café con hielo</h3><p>Perfecto para el verano.</p></div><span class="price">1,90 €</span></li>
-          </ul>
-          <p class="menu-note">Leche vegetal (avena o soja) sin coste extra.</p>
-        </div>
-
-        <div class="menu-panel" role="tabpanel" id="cat-bebidas" aria-labelledby="tab-bebidas" hidden>
-          <ul class="menu-list">
-            <li><div><h3>Té o infusión</h3><p>Pregunta por la selección del día.</p></div><span class="price">1,80 €</span></li>
-            <li><div><h3>Chai latte</h3><p>Especiado y suave.</p></div><span class="price">2,80 €</span></li>
-            <li><div><h3>Chocolate caliente</h3><p>Espeso, como el de la abuela.</p></div><span class="price">2,50 €</span></li>
-            <li><div><h3>Zumo de naranja natural</h3><p>Exprimido al momento.</p></div><span class="price">2,90 €</span></li>
-            <li><div><h3>Limonada casera</h3><p>Con menta y hielo.</p></div><span class="price">2,70 €</span></li>
+            <li><div><h3>Café o infusión + bollería</h3><p>Croissant de mantequilla, donut glacé, napolitana de chocolate o bizcocho casero.</p></div><span class="price">2,80&nbsp;€</span></li>
+            <li><div><h3>Café o infusión clásica + media tostada</h3><p>Pan normal o integral con AOVE, tomate, mantequilla o queso crema.</p></div><span class="price">2,80&nbsp;€</span></li>
+            <li><div><h3>Bocado divino</h3><p>Café o infusión clásica + yogur griego, granola y fruta.</p></div><span class="price">5,90&nbsp;€</span></li>
           </ul>
         </div>
-
-        <div class="menu-panel" role="tabpanel" id="cat-dulce" aria-labelledby="tab-dulce" hidden>
+        <div class="menu-panel" role="tabpanel" id="cat-picoteo-1" aria-labelledby="tab-picoteo-1" hidden>
           <ul class="menu-list">
-            <li><div><h3>Croissant de mantequilla</h3><p>Recién horneado.</p></div><span class="price">1,60 €</span></li>
-            <li><div><h3>Bizcocho casero</h3><p>Sabor del día.</p></div><span class="price">2,20 €</span></li>
-            <li><div><h3>Tarta de zanahoria</h3><p>Con crema de queso.</p></div><span class="price">3,50 €</span></li>
-            <li><div><h3>Cookie de chocolate</h3><p>Crujiente por fuera, tierna por dentro.</p></div><span class="price">2,00 €</span></li>
-            <li><div><h3>Tostada con mermelada</h3><p>Pan de masa madre y mantequilla.</p></div><span class="price">2,40 €</span></li>
+            <li><div><h3>Gilda clásica</h3></div><span class="price">2,00&nbsp;€</span></li>
+            <li><div><h3>Gilda con queso</h3></div><span class="price">2,20&nbsp;€</span></li>
+            <li><div><h3>Gilda con cecina</h3></div><span class="price">2,50&nbsp;€</span></li>
+            <li><div><h3>Pincho de tortilla</h3></div><span class="price">2,90&nbsp;€</span></li>
           </ul>
         </div>
-
-        <div class="menu-panel" role="tabpanel" id="cat-salado" aria-labelledby="tab-salado" hidden>
+        <div class="menu-panel" role="tabpanel" id="cat-briochitos-y-montaditos-2" aria-labelledby="tab-briochitos-y-montaditos-2" hidden>
           <ul class="menu-list">
-            <li><div><h3>Tostada con tomate y aceite</h3><p>Un clásico que no falla.</p></div><span class="price">2,50 €</span></li>
-            <li><div><h3>Tostada de aguacate</h3><p>Con semillas y un toque de lima.</p></div><span class="price">4,50 €</span></li>
-            <li><div><h3>Sándwich mixto</h3><p>Jamón cocido y queso fundido.</p></div><span class="price">3,50 €</span></li>
-            <li><div><h3>Bocadillo del día</h3><p>Pregunta en barra.</p></div><span class="price">4,00 €</span></li>
+            <li><div><h3>Pan brioche Mixto</h3><p>York y queso fundido con patatas chips.</p></div><span class="price">6,50&nbsp;€</span></li>
+            <li><div><h3>Pan brioche Chicken</h3><p>Tiras de pollo marinadas con miel y mostaza, queso fundido y mezclum con patatas chips.</p></div><span class="price">7,90&nbsp;€</span></li>
+            <li><div><h3>Pan brioche Porky</h3><p>Pulled pork, cebolla caramelizada, queso fundido y mezclum con patatas chips.</p></div><span class="price">7,90&nbsp;€</span></li>
+            <li><div><h3>1. El Mixto</h3><p>Jamón york o pavo y queso fundido.</p></div><span class="price">2,70&nbsp;€</span></li>
           </ul>
-          <p class="menu-note">Si tienes alguna alergia o intolerancia, avísanos y te ayudamos.</p>
         </div>
-
-        <div class="combo">
-          <p><strong>Desayuno completo</strong> · café + tostada o dulce + zumo</p>
-          <span class="price">4,90 €</span>
+        <div class="menu-panel" role="tabpanel" id="cat-dulces-3" aria-labelledby="tab-dulces-3" hidden>
+          <ul class="menu-list">
+            <li><div><h3>Gofre Mostaza</h3><p>Gofre caliente con 2 siropes, topping dulce, fruta y nata.</p></div><span class="price">6,90&nbsp;€</span></li>
+            <li><div><h3>Pancakes</h3><p>Torre de 3 pancakes con 2 siropes, topping dulce, fruta y nata.</p></div><span class="price">7,90&nbsp;€</span></li>
+            <li><div><h3>Tartas</h3><p>Selección de tartas artesanas (consulta nuestra variedad): carrot cake, apple pie, brownie de chocolate con helado de vainilla, tarta de turrón, etc.</p></div><span class="price">5,20&nbsp;€</span></li>
+          </ul>
+        </div>
+        <div class="menu-panel" role="tabpanel" id="cat-bebidas-calientes-4" aria-labelledby="tab-bebidas-calientes-4" hidden>
+          <ul class="menu-list">
+            <li><div><h3>Café solo</h3></div><span class="price">1,50&nbsp;€</span></li>
+            <li><div><h3>Americano</h3></div><span class="price">1,60&nbsp;€</span></li>
+            <li><div><h3>Cortado</h3></div><span class="price">1,60&nbsp;€</span></li>
+            <li><div><h3>Bombón</h3></div><span class="price">1,90&nbsp;€</span></li>
+          </ul>
+        </div>
+        <div class="menu-panel" role="tabpanel" id="cat-bebidas-frias-5" aria-labelledby="tab-bebidas-frias-5" hidden>
+          <ul class="menu-list">
+            <li><div><h3>Zumo natural de naranja</h3></div><span class="price">3,40&nbsp;€</span></li>
+            <li><div><h3>Zumo de melocotón o piña</h3></div><span class="price">1,60&nbsp;€</span></li>
+            <li><div><h3>Choleck</h3></div><span class="price">2,50&nbsp;€</span></li>
+            <li><div><h3>Refrescos (350 ml)</h3><p>Coca-Cola, Coca-Cola Zero, Fanta Limón, Fanta Naranja, Aquarius Limón, Fuze Tea o Tónica.</p></div><span class="price">2,20&nbsp;€</span></li>
+          </ul>
         </div>
         </div><!-- /#carta-contenido -->
         <p class="carta-link"><a href="carta/" class="btn btn-primary">Ver la carta completa</a></p>
@@ -224,5 +226,6 @@
   <a href="#top" class="to-top" aria-label="Volver arriba">↑</a>
 
   <script src="script.js"></script>
+  <script src="carta.js"></script>
 </body>
 </html>

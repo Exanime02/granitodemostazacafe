@@ -1,0 +1,19 @@
+/* Página de la carta completa (carta/) y subtítulos de sección dentro de la carta.
+   Usa las variables de styles.css para heredar colores y tipografías. */
+.carta-page { padding-top: calc(var(--header-h) + 2.5rem); }
+.carta-title { font-size: clamp(2.2rem, 6vw, 3.2rem); }
+
+.menu-panel .menu-section-title {
+  font-family: var(--font-title);
+  font-size: 1.45rem;
+  font-weight: 500;
+  text-align: center;
+  margin: 2.2rem 0 1rem;
+  color: var(--coffee);
+}
+.menu-panel .menu-section-title:first-child { margin-top: .5rem; }
+.menu-panel > .menu-note:first-child { margin: 0 0 1.2rem; }
+.menu-panel .menu-list + .menu-note { margin-top: 1rem; }
+.menu-panel .combo { margin: 0 0 1.5rem; }
+
+.nav-links a[aria-current="page"] { font-weight: 600; }

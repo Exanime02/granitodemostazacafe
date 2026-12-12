@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carta · Granito de Mostaza</title>
+  <meta name="description" content="Carta completa de Granito de Mostaza (Alicante): desayunos, picoteo, montaditos, dulces, cafés y bebidas, con precios.">
+  <meta name="theme-color" content="#2f2a24">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../carta.css">
+</head>
+<body>
+
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Principal">
+      <a href="../" class="brand" aria-label="Granito de Mostaza, ir al inicio">
+        <img src="../assets/favicon.svg" alt="" width="34" height="34">
+        <span>Granito de Mostaza</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="menu">
+        <li><a href="../">Inicio</a></li>
+        <li><a href="./" class="active" aria-current="page">Carta</a></li>
+        <li><a href="../#donde">Dónde estamos</a></li>
+        <li><a href="../#redes">Redes</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section carta-page" id="carta">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Tu lugar de encuentro en Nou Babel</p>
+          <h1 class="carta-title">Nuestra carta</h1>
+          <p class="section-sub">Elige una categoría para ver todos los platos y precios.</p>
+        </header>
+
+        <!-- La carta se pinta sola desde ../carta.json. Para cambiar platos o precios, edita ese archivo. -->
+        <div id="carta-contenido" data-carta="../carta.json"
+             data-error="No hemos podido cargar la carta. Recarga la página o pregúntanos en barra.">
+          <p class="menu-note">Cargando la carta…</p>
+          <noscript><p class="menu-note">Para ver la carta necesitas activar JavaScript en tu navegador.</p></noscript>
+        </div>
+
+        <p class="carta-link"><a href="../#donde" class="btn btn-ghost">Cómo llegar</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="brand footer-brand"><img src="../assets/favicon.svg" alt="" width="28" height="28"> Granito de Mostaza</p>
+      <p>C/ Rosa Chacel, 20, local A · 03008 Alicante · <a href="tel:+34641748440">641 748 440</a></p>
+      <p><small>© <span id="year">2026</span> Granito de Mostaza Café</small></p>
+    </div>
+  </footer>
+
+  <a href="#top" class="to-top" aria-label="Volver arriba">↑</a>
+
+  <script src="../script.js"></script>
+  <script src="../carta.js"></script>
+</body>
+</html>
