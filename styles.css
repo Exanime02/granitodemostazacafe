@@ -202,7 +202,6 @@ h1, h2, h3 { font-family: var(--font-serif); line-height: 1.15; margin: 0; font-
 .tabs button:hover { background: var(--sand-soft); color: var(--text); }
 .tabs button[aria-selected="true"] {
   background: var(--sand); color: #111; font-weight: 700;
-  text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 2px;
 }
 
 .menu-panel { animation: fade .35s ease; max-width: 880px; margin-inline: auto; }
@@ -238,22 +237,29 @@ h1, h2, h3 { font-family: var(--font-serif); line-height: 1.15; margin: 0; font-
   list-style: none; margin: 0 auto; padding: 0;
   display: grid; gap: 0 3rem; grid-template-columns: 1fr 1fr;
 }
-.menu-list li { display: flex; align-items: baseline; gap: .4rem; padding: .45rem 0; }
-.menu-list li > div { flex: 1 1 auto; min-width: 0; }
+.menu-list li {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: .4rem; align-items: last baseline;
+  padding: .45rem 0;
+}
+.menu-list li > div { display: contents; }
+.menu-list li > div > h3 { grid-column: 1; grid-row: 1; min-width: 0; }
+.menu-list li > div > p { grid-column: 1; grid-row: 2; }
+.menu-list li > .price { grid-column: 2; grid-row: 1; }
 /* Nombre en versales verde salvia, como «GILDA CLÁSICA» */
 .menu-list h3 {
-  display: flex; align-items: baseline; gap: .4rem;
+  display: block;
+  background: linear-gradient(to right, var(--taupe) 50%, transparent 0) 0 calc(100% - .3em) / 4px 2px repeat-x;
   font-family: var(--font-serif);
   font-size: 1rem; font-weight: 700;
   color: var(--carta-verde);
   text-transform: uppercase; letter-spacing: .02em;
 }
 /* Puntos entre el nombre y el precio */
-.menu-list h3::after {
-  content: "";
-  flex: 1 1 1.5rem;
-  border-bottom: 2px dotted var(--taupe);
-  transform: translateY(-.25em);
+.menu-list h3 > span {
+  background: var(--white);
+  padding-right: .4rem;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
 /* Descripción en negro, entre paréntesis como en el PDF */
 .menu-list p { margin: .1rem 0 0; font-size: .95rem; color: var(--text); }
@@ -326,7 +332,18 @@ h1, h2, h3 { font-family: var(--font-serif); line-height: 1.15; margin: 0; font-
   box-shadow: var(--shadow); border: 1px solid var(--taupe-price);
   aspect-ratio: 4 / 3; background: var(--sand-soft);
 }
-.map-wrap iframe { width: 100%; height: 100%; border: 0; }
+.map-wrap { position: relative; }
+.map-wrap iframe { position: relative; z-index: 1; width: 100%; height: 100%; border: 0; }
+.map-fallback {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4rem;
+  padding: 1rem; text-align: center; text-decoration: none; color: var(--taupe);
+  font-size: 1.15rem; font-weight: 600;
+  transition: background .2s ease, color .2s ease;
+}
+.map-fallback svg { width: 48px; height: 48px; fill: var(--sage); margin-bottom: .3rem; }
+.map-fallback:hover { background: var(--sand); color: var(--text); }
+.map-fallback span { font-size: .85rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--sage); }
 
 /* ---------- Redes ---------- */
 .social-grid {
@@ -363,6 +380,49 @@ h1, h2, h3 { font-family: var(--font-serif); line-height: 1.15; margin: 0; font-
   transition: opacity .25s, transform .25s;
 }
 .to-top.show { opacity: 1; pointer-events: auto; transform: none; }
+
+/* ---------- Modo oscuro ---------- */
+.brand { margin-right: auto; }
+.nav-links { order: 1; }
+.nav-toggle { order: 3; }
+.theme-toggle {
+  order: 2;
+  width: 44px; height: 44px; margin-left: .5rem;
+  display: grid; place-items: center;
+  border: 1px solid var(--taupe-price); border-radius: 50%;
+  background: transparent; color: var(--taupe); cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.theme-toggle:hover { background: var(--sand-soft); color: var(--text); }
+.theme-toggle svg { width: 20px; height: 20px; fill: currentColor; }
+.theme-toggle .icon-sun { display: none; }
+[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --white: #1c1a18;
+  --cream: #24211e;
+  --sand: #7a5f4b;
+  --sand-soft: #332c26;
+  --sage: #b4bea9;
+  --taupe: #d3c9bd;
+  --taupe-price: #bcb1a4;
+  --brown: #f1dcc6;
+  --mustard: #5a4a22;
+  --text: #ece6de;
+  --line: #6a645f;
+  --shadow: 0 10px 28px -16px rgba(0, 0, 0, .8);
+  --carta-verde: #b5c79e;
+  --carta-precio: #d8c2a4;
+  --carta-caja-fondo: #dbb89c;
+  --carta-caja-texto: #4a3722;
+}
+[data-theme="dark"] .site-header { background: rgba(28, 26, 24, .94); }
+[data-theme="dark"] .btn-primary:hover { background: #c9d2be; }
+[data-theme="dark"] :focus-visible { outline-color: #dbb89c; }
+[data-theme="dark"] .site-footer { background: #2a2d27; color: #d8dbd2; }
+[data-theme="dark"] .footer-tagline { color: #f3eee7; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 760px) {
