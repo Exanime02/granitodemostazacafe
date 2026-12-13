@@ -96,6 +96,9 @@
 
     contenedor.innerHTML = '';
     contenedor.appendChild(frag);
+
+    var destino = location.hash && document.getElementById(location.hash.slice(1));
+    if (destino) destino.scrollIntoView();
   }
 
   fetch(url, { cache: 'no-cache' })
