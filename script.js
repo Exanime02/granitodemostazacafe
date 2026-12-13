@@ -28,15 +28,21 @@
   onScroll();
 
   var navAnchors = Array.prototype.slice.call(document.querySelectorAll(".nav-links a"));
+  var current = "";
+  function markActive() {
+    var id = window.scrollY < 100 ? "inicio" : current;
+    navAnchors.forEach(function (a) {
+      a.classList.toggle("active", a.getAttribute("href") === "#" + id);
+    });
+  }
   if ("IntersectionObserver" in window) {
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        navAnchors.forEach(function (a) {
-          a.classList.toggle("active", a.getAttribute("href") === "#" + entry.target.id);
-        });
+        if (entry.isIntersecting) current = entry.target.id;
       });
+      markActive();
     }, { rootMargin: "-45% 0px -50% 0px" });
+    window.addEventListener("scroll", markActive, { passive: true });
     document.querySelectorAll("main section[id]").forEach(function (s) { observer.observe(s); });
   }
 
