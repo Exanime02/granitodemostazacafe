@@ -137,19 +137,43 @@
       visor.animate([{}, { backgroundColor: "rgba(20, 18, 16, 0)" }], { duration: 250 }).onfinish = function () { visor.close(); };
     }
     visor.addEventListener("cancel", function (e) { e.preventDefault(); closeVisor(); });
+    var busy = false;
+    function slide(dir, from) {
+      if (busy || photos.length < 2) return;
+      busy = true;
+      var w = window.innerWidth;
+      big.style.transform = "";
+      var out = big.animate([{ transform: "translateX(" + (from || 0) + "px)" }, { transform: "translateX(" + -dir * w + "px)" }], { duration: 220, easing: "ease-in", fill: "forwards" });
+      out.onfinish = function () {
+        show(current + dir);
+        big.decode().catch(function () {}).then(function () {
+          out.cancel();
+          big.animate([{ transform: "translateX(" + dir * w + "px)" }, { transform: "none" }], { duration: 280, easing: "ease-out" }).onfinish = function () { busy = false; };
+        });
+      };
+    }
     visor.addEventListener("click", function (e) {
-      if (e.target.dataset.dir) show(current + Number(e.target.dataset.dir));
+      if (e.target.dataset.dir) slide(Number(e.target.dataset.dir));
       else if (e.target !== big) closeVisor();
     });
     visor.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowRight") show(current + 1);
-      if (e.key === "ArrowLeft") show(current - 1);
+      if (e.key === "ArrowRight") slide(1);
+      if (e.key === "ArrowLeft") slide(-1);
     });
-    var startX = 0;
-    visor.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; }, { passive: true });
-    visor.addEventListener("touchend", function (e) {
-      var dx = e.changedTouches[0].clientX - startX;
-      if (Math.abs(dx) > 40) show(current + (dx < 0 ? 1 : -1));
+    var startX = 0, dx = 0;
+    visor.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; dx = 0; }, { passive: true });
+    visor.addEventListener("touchmove", function (e) {
+      if (busy || photos.length < 2) return;
+      dx = e.touches[0].clientX - startX;
+      big.style.transform = "translateX(" + dx + "px)";
+    }, { passive: true });
+    visor.addEventListener("touchend", function () {
+      if (Math.abs(dx) > 50) slide(dx < 0 ? 1 : -1, dx);
+      else if (dx) {
+        big.style.transform = "";
+        big.animate([{ transform: "translateX(" + dx + "px)" }, { transform: "none" }], { duration: 200, easing: "ease-out" });
+      }
+      dx = 0;
     });
   }
 
