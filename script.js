@@ -51,11 +51,11 @@
       if (panel) panel.hidden = !selected;
     });
   }
-  carta.addEventListener("click", function (e) {
+  if (carta) carta.addEventListener("click", function (e) {
     var tab = e.target.closest('[role="tab"]');
     if (tab) selectTab(tab);
   });
-  carta.addEventListener("keydown", function (e) {
+  if (carta) carta.addEventListener("keydown", function (e) {
     var tab = e.target.closest('[role="tab"]');
     if (!tab || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
     var tabs = Array.prototype.slice.call(tab.parentNode.querySelectorAll('[role="tab"]'));
