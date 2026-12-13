@@ -159,7 +159,7 @@
             { "nombre": "Bombón", "precio": 1.90 },
             { "nombre": "Café con leche", "precio": 2.00 },
             { "nombre": "Leche manchada", "precio": 2.00 },
-            { "nombre": "Cappuccino", "precio": 2.60 },
+            { "nombre": "Cappuccino", "precio": 2.20 },
             { "nombre": "Cappuccino XL", "precio": 3.20 },
             { "nombre": "Matcha latte", "precio": 3.30 },
             { "nombre": "Chai latte", "precio": 3.30 },
