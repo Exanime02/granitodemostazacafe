@@ -62,9 +62,6 @@
             { "nombre": "Gilda clásica", "precio": 2.00 },
             { "nombre": "Gilda con queso", "precio": 2.20 },
             { "nombre": "Gilda con cecina", "precio": 2.50 },
-            { "nombre": "Pincho de tortilla", "precio": 2.90 },
-            { "nombre": "Marinera", "descripcion": "Dos rosquillas con ensaladilla rusa y anchoa.", "precio": 3.90 },
-            { "nombre": "Ensaladilla rusa casera", "precio": 3.90 },
             { "nombre": "Queso fresco con anchoa", "precio": 4.00 },
             { "nombre": "Magro con tomate", "precio": 4.90 },
             { "nombre": "Patatas chips, agritos y aceitunas", "precio": 6.50 },
@@ -90,7 +87,6 @@
           "platos": [
             { "nombre": "1. El Mixto", "descripcion": "Jamón york o pavo y queso fundido.", "precio": 2.70 },
             { "nombre": "2. El Catalán", "descripcion": "Jamón serrano, tomate rallado y aceite.", "precio": 2.80 },
-            { "nombre": "3. El Tortillero", "descripcion": "Tortilla de patata con mayonesa.", "precio": 2.80 },
             { "nombre": "4. El Vegetal", "descripcion": "Atún, huevo duro, mayonesa y mezclum.", "precio": 3.00 }
           ]
         },
