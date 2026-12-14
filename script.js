@@ -15,6 +15,9 @@
     links.classList.toggle("open", !open);
   });
   links.addEventListener("click", function (e) { if (e.target.closest("a")) closeMenu(); });
+  document.addEventListener("click", function (e) {
+    if (!links.contains(e.target) && !toggle.contains(e.target)) closeMenu();
+  });
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
     closeMenu();
