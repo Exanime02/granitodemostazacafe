@@ -18,7 +18,7 @@
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
     closeMenu();
-    if (menuIdioma) menuIdioma.open = false;
+    cerrarIdiomas();
   });
 
   var header = document.querySelector(".site-header");
@@ -100,15 +100,35 @@
       .then(function (traduccion) { if (codigo === ultimoIdioma) aplicarIdioma(codigo, traduccion); })
       .catch(function () {});
   }
+  var sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var oculto = { opacity: 0, clipPath: "inset(0 0 100% 0)", transform: "translateY(-6px)" };
+  var visible = { opacity: 1, clipPath: "inset(0 0 0 0)", transform: "none" };
+  function abrirIdiomas() {
+    menuIdioma.open = true;
+    menuIdioma.querySelector(".idioma-lista").animate([oculto, visible], { duration: sinMovimiento ? 0 : 250, easing: "ease-out" });
+  }
+  function cerrarIdiomas() {
+    if (!menuIdioma || !menuIdioma.open || menuIdioma.cerrando) return;
+    menuIdioma.cerrando = true;
+    menuIdioma.querySelector(".idioma-lista").animate([visible, oculto], { duration: sinMovimiento ? 0 : 200, easing: "ease-in" }).onfinish = function () {
+      menuIdioma.open = false;
+      menuIdioma.cerrando = false;
+    };
+  }
   if (menuIdioma) {
+    menuIdioma.querySelector("summary").addEventListener("click", function (e) {
+      e.preventDefault();
+      if (menuIdioma.open) cerrarIdiomas();
+      else abrirIdiomas();
+    });
     menuIdioma.addEventListener("click", function (e) {
       var boton = e.target.closest("[data-idioma]");
       if (!boton) return;
-      menuIdioma.open = false;
+      cerrarIdiomas();
       ponerIdioma(boton.dataset.idioma);
     });
     document.addEventListener("click", function (e) {
-      if (!menuIdioma.contains(e.target)) menuIdioma.open = false;
+      if (!menuIdioma.contains(e.target)) cerrarIdiomas();
     });
     var guardado = null;
     try { guardado = localStorage.getItem("gdm-idioma"); } catch (e) {}

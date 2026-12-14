@@ -370,6 +370,8 @@ h1, h2, h3 { font-family: var(--font-serif); line-height: 1.15; margin: 0; font-
   background: transparent; color: var(--text); font: inherit; font-size: .95rem; text-align: start; cursor: pointer;
 }
 .idioma-lista button:hover { background: var(--sand-soft); }
+.idioma summary, .idioma-lista button { -webkit-tap-highlight-color: transparent; }
+.idioma summary:focus:not(:focus-visible), .idioma-lista button:focus:not(:focus-visible) { outline: none; }
 [dir="rtl"] * { letter-spacing: 0 !important; }
 [dir="rtl"] .price { direction: ltr; unicode-bidi: isolate; }
 [dir="rtl"] .info-list dd, [dir="rtl"] .hours td { unicode-bidi: plaintext; text-align: right; }
