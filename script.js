@@ -3,19 +3,31 @@
 
   var toggle = document.querySelector(".nav-toggle");
   var links = document.getElementById("menu");
+  var sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var menuOculto = { opacity: 0, clipPath: "inset(0 0 100% 0)", transform: "translateY(-6px)" };
+  var menuVisible = { opacity: 1, clipPath: "inset(0 0 -15% 0)", transform: "none" };
+  function openMenu() {
+    toggle.setAttribute("aria-expanded", "true");
+    toggle.setAttribute("aria-label", "Cerrar menú");
+    links.classList.add("open");
+    links.animate([menuOculto, menuVisible], { duration: sinMovimiento ? 0 : 300, easing: "ease-out" });
+  }
   function closeMenu() {
+    if (!links.classList.contains("open") || links.cerrando) return;
+    links.cerrando = true;
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "Abrir menú");
-    links.classList.remove("open");
+    links.animate([menuVisible, menuOculto], { duration: sinMovimiento ? 0 : 300, easing: "ease-in" }).onfinish = function () {
+      links.classList.remove("open");
+      links.cerrando = false;
+    };
   }
   toggle.addEventListener("click", function () {
-    var open = toggle.getAttribute("aria-expanded") === "true";
-    toggle.setAttribute("aria-expanded", String(!open));
-    toggle.setAttribute("aria-label", open ? "Abrir menú" : "Cerrar menú");
-    links.classList.toggle("open", !open);
+    if (links.classList.contains("open") && !links.cerrando) closeMenu();
+    else if (!links.cerrando) openMenu();
   });
   links.addEventListener("click", function (e) { if (e.target.closest("a")) closeMenu(); });
-  document.addEventListener("click", function (e) {
+  document.addEventListener("pointerdown", function (e) {
     if (!links.contains(e.target) && !toggle.contains(e.target)) closeMenu();
   });
   document.addEventListener("keydown", function (e) {
@@ -101,7 +113,6 @@
       .then(function (traduccion) { if (codigo === ultimoIdioma) aplicarIdioma(codigo, traduccion); })
       .catch(function () {});
   }
-  var sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var oculto = { opacity: 0, clipPath: "inset(0 0 100% 0)", transform: "translateY(-6px)" };
   var visible = { opacity: 1, clipPath: "inset(0 0 0 0)", transform: "none" };
   function abrirIdiomas() {
@@ -128,7 +139,7 @@
       cerrarIdiomas();
       ponerIdioma(boton.dataset.idioma);
     });
-    document.addEventListener("click", function (e) {
+    document.addEventListener("pointerdown", function (e) {
       if (!menuIdioma.contains(e.target)) cerrarIdiomas();
     });
     var guardado = null;

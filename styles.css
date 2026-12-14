@@ -431,10 +431,9 @@ h1, h2, h3 { font-family: var(--font-serif); line-height: 1.15; margin: 0; font-
     padding: .8rem 1.25rem 1.2rem;
     background: var(--white); border-bottom: 1px solid var(--sand-soft);
     box-shadow: 0 16px 30px -20px rgba(0,0,0,.4);
-    clip-path: inset(0 0 100% 0); opacity: 0; visibility: hidden;
-    transition: clip-path .35s ease, opacity .35s ease, visibility .35s;
+    display: none;
   }
-  .nav-links.open { clip-path: inset(0 0 -40px 0); opacity: 1; visibility: visible; }
+  .nav-links.open { display: flex; }
   .nav-links a { padding: .85rem 1rem; font-size: 1rem; }
   .nav-aparte { margin: .3rem 0 0; padding: .3rem 0 0; border-inline-start: 0; border-top: 1px solid var(--taupe-price); }
 }
