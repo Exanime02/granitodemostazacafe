@@ -31,7 +31,7 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  var navAnchors = Array.prototype.slice.call(document.querySelectorAll(".nav-links a"));
+  var navAnchors = Array.from(document.querySelectorAll(".nav-links a"));
   var current = "";
   function markActive() {
     var id = window.scrollY < 100 ? "inicio" : current;
@@ -39,16 +39,14 @@
       a.classList.toggle("active", a.getAttribute("href") === "#" + id);
     });
   }
-  if ("IntersectionObserver" in window) {
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) current = entry.target.id;
-      });
-      markActive();
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    window.addEventListener("scroll", markActive, { passive: true });
-    document.querySelectorAll("main section[id]").forEach(function (s) { observer.observe(s); });
-  }
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) current = entry.target.id;
+    });
+    markActive();
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  window.addEventListener("scroll", markActive, { passive: true });
+  document.querySelectorAll("main section[id]").forEach(function (s) { observer.observe(s); });
 
   var carta = document.getElementById("carta");
   function selectTab(tab) {
@@ -68,7 +66,7 @@
   if (carta) carta.addEventListener("keydown", function (e) {
     var tab = e.target.closest('[role="tab"]');
     if (!tab || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
-    var tabs = Array.prototype.slice.call(tab.parentNode.querySelectorAll('[role="tab"]'));
+    var tabs = Array.from(tab.parentNode.querySelectorAll('[role="tab"]'));
     var i = tabs.indexOf(tab) + (e.key === "ArrowRight" ? 1 : -1);
     var next = tabs[(i + tabs.length) % tabs.length];
     next.focus();
@@ -135,8 +133,6 @@
     if (guardado && guardado !== "es") ponerIdioma(guardado);
   }
 
-  var now = new Date();
-
   var track = document.getElementById("reviews");
   if (track) {
     var count = document.getElementById("reviews-count");
@@ -158,18 +154,18 @@
     var big = visor.querySelector("img");
     var visorCount = visor.querySelector(".visor-count");
     var photos = [];
-    var current = 0;
+    var foto = 0;
     function show(i) {
-      current = (i + photos.length) % photos.length;
-      big.src = photos[current].src;
-      big.alt = photos[current].alt;
-      visorCount.textContent = current + 1 + " / " + photos.length;
+      foto = (i + photos.length) % photos.length;
+      big.src = photos[foto].src;
+      big.alt = photos[foto].alt;
+      visorCount.textContent = foto + 1 + " / " + photos.length;
       visor.querySelector(".visor-prev").hidden = photos.length < 2;
       visor.querySelector(".visor-next").hidden = photos.length < 2;
     }
     document.querySelectorAll(".review-photos img, .galeria img").forEach(function (img) {
       img.addEventListener("click", function () {
-        photos = Array.prototype.slice.call(img.parentNode.querySelectorAll("img"));
+        photos = Array.from(img.parentNode.querySelectorAll("img"));
         show(photos.indexOf(img));
         visor.showModal();
         big.decode().catch(function () {}).then(function () {
@@ -179,7 +175,7 @@
       });
     });
     function fromThumb() {
-      var a = photos[current].getBoundingClientRect();
+      var a = photos[foto].getBoundingClientRect();
       var b = big.getBoundingClientRect();
       return "translate(" + (a.left + a.width / 2 - b.left - b.width / 2) + "px," + (a.top + a.height / 2 - b.top - b.height / 2) + "px) scale(" + a.width / b.width + ")";
     }
@@ -196,7 +192,7 @@
       big.style.transform = "";
       var out = big.animate([{ transform: "translateX(" + (from || 0) + "px)" }, { transform: "translateX(" + -dir * w + "px)" }], { duration: 220, easing: "ease-in", fill: "forwards" });
       out.onfinish = function () {
-        show(current + dir);
+        show(foto + dir);
         big.decode().catch(function () {}).then(function () {
           out.cancel();
           big.animate([{ transform: "translateX(" + dir * w + "px)" }, { transform: "none" }], { duration: 280, easing: "ease-out" }).onfinish = function () { busy = false; };
@@ -228,6 +224,42 @@
     });
   }
 
+  // Si se llega a una sección (p. ej. /#donde), bajar con animación cuando la página ha cargado,
+  // recalculando el destino en cada paso por si algo de arriba cambia de tamaño.
+  var destino = location.hash && document.getElementById(location.hash.slice(1));
+  if (destino) {
+    var hash = location.hash;
+    history.replaceState(null, "", location.pathname + location.search);
+    window.scrollTo({ top: 0, behavior: "instant" });
+    var tocado = false;
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (ev) {
+      window.addEventListener(ev, function () { tocado = true; }, { once: true, passive: true });
+    });
+    var bajar = function () {
+      if (tocado || !destino) return;
+      var el = destino, inicio = window.scrollY, t0 = performance.now();
+      var dur = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 900;
+      destino = null;
+      (function paso(t) {
+        if (tocado) return;
+        var margen = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+        var fin = el.getBoundingClientRect().top + window.scrollY - margen;
+        var k = dur ? Math.min(1, (t - t0) / dur) : 1;
+        var e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        window.scrollTo({ top: inicio + (fin - inicio) * e, behavior: "instant" });
+        if (k < 1) requestAnimationFrame(paso);
+        else history.replaceState(null, "", hash);
+      })(t0);
+    };
+    var listo = [document.fonts.ready];
+    ["carta", "idioma"].forEach(function (ev) {
+      if (ev === "carta" ? document.getElementById("carta-contenido") : guardado && guardado !== "es")
+        listo.push(new Promise(function (ok) { document.addEventListener(ev, ok, { once: true }); }));
+    });
+    Promise.all(listo).then(bajar);
+    setTimeout(bajar, 2500);
+  }
+
   var year = document.getElementById("year");
-  if (year) year.textContent = now.getFullYear();
+  if (year) year.textContent = new Date().getFullYear();
 })();

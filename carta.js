@@ -22,13 +22,6 @@
     return el;
   }
 
-  function idDe(nombre, i) {
-    var limpio = String(nombre || '').toLowerCase()
-      .normalize('NFD').replace(/[̀-ͯ]/g, '')
-      .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    return (limpio || 'categoria') + '-' + i;
-  }
-
   function lista(platos, moneda) {
     var ul = crear('ul', { 'class': 'menu-list' });
     platos.forEach(function (p) {
@@ -54,15 +47,14 @@
     frag.appendChild(tabs);
 
     cats.forEach(function (cat, i) {
-      var id = idDe(cat.nombre, i);
       var activa = i === 0;
       tabs.appendChild(crear('button', {
-        type: 'button', role: 'tab', id: 'tab-' + id,
-        'aria-selected': activa ? 'true' : 'false', 'aria-controls': 'cat-' + id,
+        type: 'button', role: 'tab', id: 'tab-' + i,
+        'aria-selected': activa ? 'true' : 'false', 'aria-controls': 'cat-' + i,
         tabindex: activa ? '0' : '-1'
       }, t(cat.nombre)));
 
-      var panel = crear('div', { 'class': 'menu-panel', role: 'tabpanel', id: 'cat-' + id, 'aria-labelledby': 'tab-' + id });
+      var panel = crear('div', { 'class': 'menu-panel', role: 'tabpanel', id: 'cat-' + i, 'aria-labelledby': 'tab-' + i });
       if (!activa) panel.hidden = true;
       if (!resumen) panel.appendChild(crear('h2', { 'class': 'menu-band' }, t(cat.nombre)));
       if (cat.nota) panel.appendChild(crear('p', { 'class': 'menu-note' }, t(cat.nota)));
@@ -111,8 +103,7 @@
     })
     .then(function (carta) {
       pintar(carta);
-      var destino = location.hash && document.getElementById(location.hash.slice(1));
-      if (destino) destino.scrollIntoView();
+      document.dispatchEvent(new Event('carta'));
       document.addEventListener('idioma', function () { pintar(carta); });
     })
     .catch(function (err) {
