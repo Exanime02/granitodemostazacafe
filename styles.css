@@ -493,3 +493,9 @@ h1, h2, h3 { font-family: var(--font-serif); line-height: 1.15; margin: 0; font-
   .brand img { height: 38px; }
   .idioma { margin-inline-start: .6rem; }
 }
+
+body.pagina-404 { min-height: 100vh; display: flex; flex-direction: column; }
+body.pagina-404 main { flex: 1; }
+.error-404 { text-align: center; }
+.error-num { font-family: var(--font-type); font-size: clamp(5rem, 20vw, 9rem); line-height: 1; color: var(--sand); margin: 0 0 .5rem; }
+.error-404 .hero-actions { margin-top: 2rem; }

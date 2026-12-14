@@ -54,7 +54,11 @@
     "h12": "Geef ons een kans",
     "h13": "Woon je in de buurt, kom ontbijten. Werk je in de omgeving, kom langs voor een kopje koffie. Moeten je nagels of haar gedaan worden, onthoud dan dat we ook een schoonheidssalon direct ernaast hebben.",
     "h14": "Kleine zaken hebben meer nodig dan een opgetrokken rolluik: <strong>we hebben mensen nodig die binnenkomen, iets nemen, ons aanbevelen en ons helpen door te gaan.</strong>",
-    "h15": "Irene · Granito de Mostaza"
+    "h15": "Irene · Granito de Mostaza",
+    "e404titulo": "Pagina niet gevonden",
+    "e404script": "Oeps, hier is niets",
+    "e404texto": "Misschien is de link verkeerd getypt of bestaat de pagina niet meer.",
+    "e404inicio": "Terug naar home"
   },
   "carta": {
     "Desayunos": "Ontbijt",

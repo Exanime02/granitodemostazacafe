@@ -54,7 +54,11 @@
     "h12": "Dateci una possibilità",
     "h13": "Se abitate vicino, venite a fare colazione. Se lavorate in zona, fermatevi per un caffè. Se dovete farvi le unghie o i capelli, ricordate che abbiamo anche un salone di bellezza proprio accanto.",
     "h14": "Le piccole attività hanno bisogno di qualcosa in più di una saracinesca alzata: <strong>abbiamo bisogno di persone che entrino, consumino, ci consiglino e ci aiutino ad andare avanti.</strong>",
-    "h15": "Irene · Granito de Mostaza"
+    "h15": "Irene · Granito de Mostaza",
+    "e404titulo": "Pagina non trovata",
+    "e404script": "Ops, qui non c'è niente",
+    "e404texto": "Forse il link è scritto male o la pagina non esiste più.",
+    "e404inicio": "Torna alla home"
   },
   "carta": {
     "Desayunos": "Colazioni",

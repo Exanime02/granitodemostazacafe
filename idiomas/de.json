@@ -54,7 +54,11 @@
     "h12": "Gebt uns eine Chance",
     "h13": "Wenn ihr in der Nähe wohnt, kommt zum Frühstück. Wenn ihr in der Gegend arbeitet, schaut auf einen Kaffee vorbei. Wenn ihr euch die Nägel oder die Haare machen lassen wollt, denkt daran, dass wir direkt nebenan auch einen Schönheitssalon haben.",
     "h14": "Kleine Geschäfte brauchen mehr als einen hochgezogenen Rollladen: <strong>Wir brauchen Menschen, die hereinkommen, etwas konsumieren, uns weiterempfehlen und uns helfen weiterzumachen.</strong>",
-    "h15": "Irene · Granito de Mostaza"
+    "h15": "Irene · Granito de Mostaza",
+    "e404titulo": "Seite nicht gefunden",
+    "e404script": "Hoppla, hier ist nichts",
+    "e404texto": "Vielleicht ist der Link falsch geschrieben oder die Seite existiert nicht mehr.",
+    "e404inicio": "Zur Startseite"
   },
   "carta": {
     "Desayunos": "Frühstück",

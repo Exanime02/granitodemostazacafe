@@ -54,7 +54,11 @@
     "h12": "Give us a chance",
     "h13": "If you live nearby, come for breakfast. If you work in the area, stop by for a coffee. If you need your nails or hair done, remember we also have a beauty salon right next door.",
     "h14": "Small businesses need more than just an open shutter: <strong>we need people to come in, buy something, recommend us and help us keep going.</strong>",
-    "h15": "Irene · Granito de Mostaza"
+    "h15": "Irene · Granito de Mostaza",
+    "e404titulo": "Page not found",
+    "e404script": "Oops, there's nothing here",
+    "e404texto": "The link may be mistyped or the page may no longer exist.",
+    "e404inicio": "Back to home"
   },
   "carta": {
     "Desayunos": "Breakfast",

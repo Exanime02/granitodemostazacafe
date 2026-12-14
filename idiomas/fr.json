@@ -54,7 +54,11 @@
     "h12": "Donnez-nous une chance",
     "h13": "Si vous habitez près d'ici, venez prendre le petit-déjeuner. Si vous travaillez dans le coin, arrêtez-vous pour un café. Si vous devez vous faire les ongles ou les cheveux, n'oubliez pas que nous avons aussi un salon de beauté juste à côté.",
     "h14": "Les petits commerces ont besoin de plus qu'un rideau levé : <strong>nous avons besoin de personnes qui entrent, consomment, nous recommandent et nous aident à continuer.</strong>",
-    "h15": "Irene · Granito de Mostaza"
+    "h15": "Irene · Granito de Mostaza",
+    "e404titulo": "Page introuvable",
+    "e404script": "Oups, il n'y a rien ici",
+    "e404texto": "Le lien est peut-être mal écrit ou la page n'existe plus.",
+    "e404inicio": "Retour à l'accueil"
   },
   "carta": {
     "Desayunos": "Petits-déjeuners",

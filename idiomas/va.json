@@ -54,7 +54,11 @@
     "h12": "Doneu-nos una oportunitat",
     "h13": "Si viviu a prop, veniu a esmorzar. Si treballeu per la zona, pareu a prendre un café. Si vos heu de fer les ungles o el cabell, recordeu que també tenim un saló de bellesa just al costat.",
     "h14": "Els xicotets negocis necessitem alguna cosa més que una persiana alçada: <strong>necessitem persones que entren, consumisquen, ens recomanen i ens ajuden a continuar avant.</strong>",
-    "h15": "Irene · Granito de Mostaza"
+    "h15": "Irene · Granito de Mostaza",
+    "e404titulo": "Pàgina no trobada",
+    "e404script": "Vaja, ací no hi ha res",
+    "e404texto": "Potser l'enllaç està mal escrit o la pàgina ja no existix.",
+    "e404inicio": "Tornar a l'inici"
   },
   "carta": {
     "Desayunos": "Esmorzars",
