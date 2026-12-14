@@ -11,8 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Parisienne&family=Special+Elite&display=swap" rel="stylesheet">
-  <script>try{if(localStorage.getItem("gdm-tema")==="oscuro")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
-  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body>
 
@@ -22,20 +21,30 @@
         <img src="assets/logo.png" alt="" width="29" height="44">
         <span>granito <small>de</small> mostaza</span>
       </a>
-      <button type="button" class="theme-toggle" aria-pressed="false" aria-label="Activar modo oscuro">
-        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zM11 1h2v3h-2zM11 20h2v3h-2zM1 11h3v2H1zM20 11h3v2h-3zM4.2 5.6l1.4-1.4 2.1 2.1-1.4 1.4zM16.3 17.7l1.4-1.4 2.1 2.1-1.4 1.4zM4.2 18.4l2.1-2.1 1.4 1.4-2.1 2.1zM16.3 6.3l2.1-2.1 1.4 1.4-2.1 2.1z"/></svg>
-      </button>
+      <details class="idioma">
+        <summary aria-label="Idioma / Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></svg><span class="idioma-actual">ES</span></summary>
+        <ul class="idioma-lista">
+          <li><button type="button" data-idioma="es" lang="es">Español</button></li>
+          <li><button type="button" data-idioma="va" lang="ca-valencia">Valencià</button></li>
+          <li><button type="button" data-idioma="en" lang="en">English</button></li>
+          <li><button type="button" data-idioma="fr" lang="fr">Français</button></li>
+          <li><button type="button" data-idioma="de" lang="de">Deutsch</button></li>
+          <li><button type="button" data-idioma="it" lang="it">Italiano</button></li>
+          <li><button type="button" data-idioma="nl" lang="nl">Nederlands</button></li>
+          <li><button type="button" data-idioma="uk" lang="uk">Українська</button></li>
+          <li><button type="button" data-idioma="ar" lang="ar" dir="rtl">العربية</button></li>
+        </ul>
+      </details>
       <button class="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
         <span></span><span></span><span></span>
       </button>
       <ul class="nav-links" id="menu">
-        <li><a href="#inicio">Inicio</a></li>
-        <li><a href="#carta">Carta</a></li>
-        <li><a href="#donde">Dónde estamos</a></li>
-        <li><a href="#local">Nuestro local</a></li>
-        <li><a href="#redes">Redes</a></li>
-        <li class="nav-aparte"><a href="historia/">Nuestra historia</a></li>
+        <li><a href="#inicio" data-t="inicio">Inicio</a></li>
+        <li><a href="#carta" data-t="carta">Carta</a></li>
+        <li><a href="#donde" data-t="donde">Dónde estamos</a></li>
+        <li><a href="#local" data-t="local">Nuestro local</a></li>
+        <li><a href="#redes" data-t="redes">Redes</a></li>
+        <li class="nav-aparte"><a href="historia/" data-t="historia">Nuestra historia</a></li>
       </ul>
     </nav>
   </header>
@@ -45,16 +54,16 @@
       <div class="container hero-inner">
         <img class="hero-logo" src="assets/logo.png" alt="Logotipo de Granito de Mostaza" width="150" height="226">
         <h1 class="wordmark">granito <span>de</span><br>mostaza</h1>
-        <p class="tagline">Tu lugar de encuentro en Nou Babel</p>
+        <p class="tagline" data-t="lema">Tu lugar de encuentro en Nou Babel</p>
         <hr class="rule">
         <div class="hero-actions">
-          <a href="#carta" class="btn btn-primary">Ver la carta</a>
-          <a href="#donde" class="btn btn-ghost">Cómo llegar</a>
+          <a href="#carta" class="btn btn-primary" data-t="verCarta">Ver la carta</a>
+          <a href="#donde" class="btn btn-ghost" data-t="comoLlegar">Cómo llegar</a>
         </div>
         <ul class="hero-facts">
-          <li><span class="fact-label">Desayunos</span><span>Todos los días de 9:00 a 12:00</span></li>
-          <li><span class="fact-label">Merienda Granito</span><span>Lunes a sábado de 17:00 a 20:00</span></li>
-          <li><span class="fact-label">Dónde</span><span>C/ Rosa Chacel, 20, local A · Alicante</span></li>
+          <li><span class="fact-label" data-t="desayunos">Desayunos</span><span data-t="desayunosHora">Todos los días de 9:00 a 12:00</span></li>
+          <li><span class="fact-label" data-t="merienda">Merienda Granito</span><span data-t="meriendaHora">Lunes a sábado de 17:00 a 20:00</span></li>
+          <li><span class="fact-label" data-t="dondeCorto">Dónde</span><span>C/ Rosa Chacel, 20, local A · Alicante</span></li>
         </ul>
       </div>
     </section>
@@ -62,20 +71,20 @@
     <section class="section" id="carta">
       <div class="container">
         <header class="section-head">
-          <h2 class="band">Nuestra carta</h2>
-          <p class="script">¿Qué te apetece hoy?</p>
+          <h2 class="band" data-t="nuestraCarta">Nuestra carta</h2>
+          <p class="script" data-t="apetece">¿Qué te apetece hoy?</p>
         </header>
 
         <div id="carta-contenido" data-carta="carta.json" data-resumen="4"></div>
-        <p class="carta-link"><a href="carta/" class="btn btn-primary">Ver la carta completa</a></p>
+        <p class="carta-link"><a href="carta/" class="btn btn-primary" data-t="cartaCompleta">Ver la carta completa</a></p>
       </div>
     </section>
 
     <section class="section section-alt" id="donde">
       <div class="container">
         <header class="section-head">
-          <h2 class="band">Dónde estamos</h2>
-          <p class="script">Ven a vernos</p>
+          <h2 class="band" data-t="donde">Dónde estamos</h2>
+          <p class="script" data-t="venAVernos">Ven a vernos</p>
         </header>
       </div>
       <div class="container where">
@@ -83,28 +92,28 @@
 
           <dl class="info-list">
             <div>
-              <dt>Dirección</dt>
+              <dt data-t="direccion">Dirección</dt>
               <dd>C/ Rosa Chacel, 20, local A<br>03008 Alicante</dd>
             </div>
             <div>
-              <dt>Horario</dt>
+              <dt data-t="horario">Horario</dt>
               <dd>
                 <table class="hours">
-                  <tr><th>Lunes a sábado</th><td>9:00 – 14:00<br>17:00 – 20:00</td></tr>
-                  <tr><th>Domingo</th><td>9:00 – 14:00</td></tr>
+                  <tr><th data-t="lunesSabado">Lunes a sábado</th><td>9:00 – 14:00<br>17:00 – 20:00</td></tr>
+                  <tr><th data-t="domingo">Domingo</th><td>9:00 – 14:00</td></tr>
                 </table>
               </dd>
             </div>
             <div>
-              <dt>Teléfono</dt>
+              <dt data-t="telefono">Teléfono</dt>
               <dd><a href="tel:+34641748440">641 748 440</a></dd>
             </div>
           </dl>
 
           <div class="where-actions">
             <a class="btn btn-primary" target="_blank" rel="noopener"
-               href="https://www.google.com/maps/dir/?api=1&amp;destination=Calle+Rosa+Chacel+20,+03008+Alicante">Cómo llegar</a>
-            <a class="btn btn-ghost" href="tel:+34641748440">Llamar</a>
+               href="https://www.google.com/maps/dir/?api=1&amp;destination=Calle+Rosa+Chacel+20,+03008+Alicante" data-t="comoLlegar">Cómo llegar</a>
+            <a class="btn btn-ghost" href="tel:+34641748440" data-t="llamar">Llamar</a>
           </div>
         </div>
 
@@ -115,40 +124,40 @@
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
             allowfullscreen></iframe>
-          <a class="map-fallback" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+Rosa+Chacel+20,+03008+Alicante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>C/ Rosa Chacel, 20, local A · Alicante<span>Ver en Google Maps</span></a>
+          <a class="map-fallback" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+Rosa+Chacel+20,+03008+Alicante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>C/ Rosa Chacel, 20, local A · Alicante<span data-t="verMaps">Ver en Google Maps</span></a>
         </div>
         <div class="reviews">
-          <h3 class="reviews-title">Lo que dicen de nosotros</h3>
+          <h3 class="reviews-title" data-t="resenas">Lo que dicen de nosotros</h3>
           <ul class="reviews-track" id="reviews">
             <li class="review">
               <p class="review-head"><span class="avatar" aria-hidden="true">Y</span><span><strong>Yenis XD Beautiful</strong><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span></span></p>
-              <p class="review-text">Fuimos ayer con unos amigos y nos encantó el sitio. La atención de la camarera fue súper amable en todo momento, el ambiente muy acogedor y la decoración elegante pero familiar. Además, la zona de juegos es ideal para los pequeños. Sin duda volveremos 😁</p>
+              <p class="review-text" data-t="resena1">Fuimos ayer con unos amigos y nos encantó el sitio. La atención de la camarera fue súper amable en todo momento, el ambiente muy acogedor y la decoración elegante pero familiar. Además, la zona de juegos es ideal para los pequeños. Sin duda volveremos 😁</p>
               <div class="review-photos"><img src="assets/resenas/1-1.jpg" alt="Gofre con nata y fresas" loading="lazy"><img src="assets/resenas/1-2.jpg" alt="Tortitas con nata y fresas" loading="lazy"><img src="assets/resenas/1-3.jpg" alt="Tostada de salmón y aguacate" loading="lazy"></div>
-              <a class="review-link" href="https://goo.gl/maps/yWvoSMy1WoHek6u39" target="_blank" rel="noopener">Ver en Google</a>
+              <a class="review-link" href="https://goo.gl/maps/yWvoSMy1WoHek6u39" target="_blank" rel="noopener" data-t="verGoogle">Ver en Google</a>
             </li>
             <li class="review">
               <p class="review-head"><span class="avatar" aria-hidden="true">A</span><span><strong>Andrea Anton Santana</strong><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span></span></p>
-              <p class="review-text">Granito de Mostaza es de esas cafeterías a las que apetece volver. Los desayunos están súper ricos y tienen opciones saludables. Además, el personal es muy atento y amable. También tiene una pequeña zona infantil para que los niños puedan jugar. Totalmente recomendable si buscas un sitio bonito, tranquilo donde sentirte a gusto.</p>
+              <p class="review-text" data-t="resena2">Granito de Mostaza es de esas cafeterías a las que apetece volver. Los desayunos están súper ricos y tienen opciones saludables. Además, el personal es muy atento y amable. También tiene una pequeña zona infantil para que los niños puedan jugar. Totalmente recomendable si buscas un sitio bonito, tranquilo donde sentirte a gusto.</p>
               <div class="review-photos"><img src="assets/resenas/2-1.jpg" alt="Desayuno con tostada y café" loading="lazy"><img src="assets/resenas/2-2.jpg" alt="Interior del local" loading="lazy"><img src="assets/resenas/2-3.jpg" alt="Zona infantil" loading="lazy"></div>
-              <a class="review-link" href="https://goo.gl/maps/4dS4VmVnXDCx1yeC8" target="_blank" rel="noopener">Ver en Google</a>
+              <a class="review-link" href="https://goo.gl/maps/4dS4VmVnXDCx1yeC8" target="_blank" rel="noopener" data-t="verGoogle">Ver en Google</a>
             </li>
             <li class="review">
               <p class="review-head"><span class="avatar" aria-hidden="true">N</span><span><strong>Natalia Lopez</strong><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span></span></p>
-              <p class="review-text">Sin duda alguna un sitio exclusivo y acogedor, y los platos... Una delicia 😋</p>
+              <p class="review-text" data-t="resena3">Sin duda alguna un sitio exclusivo y acogedor, y los platos... Una delicia 😋</p>
               <div class="review-photos"><img src="assets/resenas/3-1.jpg" alt="Café con nata" loading="lazy"><img src="assets/resenas/3-2.jpg" alt="Tostada y tortilla" loading="lazy"><img src="assets/resenas/3-3.jpg" alt="Plato del brunch" loading="lazy"><img src="assets/resenas/3-4.jpg" alt="Brunch" loading="lazy"></div>
-              <a class="review-link" href="https://goo.gl/maps/TkzQje5dQsyeTSZu6" target="_blank" rel="noopener">Ver en Google</a>
+              <a class="review-link" href="https://goo.gl/maps/TkzQje5dQsyeTSZu6" target="_blank" rel="noopener" data-t="verGoogle">Ver en Google</a>
             </li>
             <li class="review">
               <p class="review-head"><span class="avatar" aria-hidden="true">A</span><span><strong>Alvaro</strong><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span></span></p>
-              <p class="review-text">Me encantó Granito de Mostaza. El ambiente es súper acogedor, la atención excelente y todo está buenísimo. Se nota el cariño en cada detalle. ¡Totalmente recomendado!</p>
+              <p class="review-text" data-t="resena4">Me encantó Granito de Mostaza. El ambiente es súper acogedor, la atención excelente y todo está buenísimo. Se nota el cariño en cada detalle. ¡Totalmente recomendado!</p>
               <div class="review-photos"><img src="assets/resenas/4-1.jpg" alt="Gofre" loading="lazy"><img src="assets/resenas/4-2.jpg" alt="Tostada de salmón" loading="lazy"></div>
-              <a class="review-link" href="https://goo.gl/maps/U6e1Wb7m9MzigB247" target="_blank" rel="noopener">Ver en Google</a>
+              <a class="review-link" href="https://goo.gl/maps/U6e1Wb7m9MzigB247" target="_blank" rel="noopener" data-t="verGoogle">Ver en Google</a>
             </li>
             <li class="review">
               <p class="review-head"><span class="avatar" aria-hidden="true">R</span><span><strong>Ruben Valverde Mena</strong><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span></span></p>
-              <p class="review-text">Otro día más, mi momento para poder hacer un descanso con la tranquilidad y el sabor de un buen café y poder trabajar un poquito, apartado del ruido del momento.</p>
+              <p class="review-text" data-t="resena5">Otro día más, mi momento para poder hacer un descanso con la tranquilidad y el sabor de un buen café y poder trabajar un poquito, apartado del ruido del momento.</p>
               <div class="review-photos"><img src="assets/resenas/5-1.jpg" alt="Café en una mesa del local" loading="lazy"></div>
-              <a class="review-link" href="https://goo.gl/maps/hHBZfPxfkDLesHLK7" target="_blank" rel="noopener">Ver en Google</a>
+              <a class="review-link" href="https://goo.gl/maps/hHBZfPxfkDLesHLK7" target="_blank" rel="noopener" data-t="verGoogle">Ver en Google</a>
             </li>
           </ul>
           <div class="reviews-nav">
@@ -164,8 +173,8 @@
     <section class="section" id="local">
       <div class="container">
         <header class="section-head">
-          <h2 class="band">Nuestro local</h2>
-          <p class="script">Pasa y ponte cómodo</p>
+          <h2 class="band" data-t="local">Nuestro local</h2>
+          <p class="script" data-t="ponteComodo">Pasa y ponte cómodo</p>
         </header>
         <div class="galeria">
           <img src="assets/local/fachada.jpg" alt="Fachada de Granito de Mostaza" loading="lazy">
@@ -182,9 +191,9 @@
     <section class="section section-alt" id="redes">
       <div class="container">
         <header class="section-head">
-          <h2 class="band">Redes sociales</h2>
-          <p class="script">Síguenos</p>
-          <p class="section-sub">Novedades, el bizcocho del día y algún que otro latte art.</p>
+          <h2 class="band" data-t="redesSociales">Redes sociales</h2>
+          <p class="script" data-t="siguenos">Síguenos</p>
+          <p class="section-sub" data-t="redesTexto">Novedades, el bizcocho del día y algún que otro latte art.</p>
         </header>
 
         <ul class="social-grid">
@@ -199,7 +208,7 @@
             <a class="social-card whatsapp" href="https://wa.me/34641748440" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3c-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
               <span class="social-name">WhatsApp</span>
-              <span class="social-handle">Escríbenos</span>
+              <span class="social-handle" data-t="escribenos">Escríbenos</span>
             </a>
           </li>
         </ul>
@@ -217,7 +226,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p class="footer-tagline">Tu lugar de encuentro en Nou Babel</p>
+      <p class="footer-tagline" data-t="lema">Tu lugar de encuentro en Nou Babel</p>
       <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Calle+Rosa+Chacel+20,+03008+Alicante" target="_blank" rel="noopener">C/ Rosa Chacel, 20, local A · 03008 Alicante</a> · <a href="tel:+34641748440">641 748 440</a></p>
       <p><small>© <span id="year">2026</span> Granito de Mostaza</small></p>
     </div>
@@ -225,7 +234,7 @@
 
   <a href="#top" class="to-top" aria-label="Volver arriba">↑</a>
 
-  <script src="script.js?v=11"></script>
-  <script src="carta.js?v=9"></script>
+  <script src="script.js?v=13"></script>
+  <script src="carta.js?v=10"></script>
 </body>
 </html>

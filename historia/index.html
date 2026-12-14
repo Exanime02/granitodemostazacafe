@@ -11,8 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Parisienne&family=Special+Elite&display=swap" rel="stylesheet">
-  <script>try{if(localStorage.getItem("gdm-tema")==="oscuro")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
-  <link rel="stylesheet" href="../styles.css?v=11">
+  <link rel="stylesheet" href="../styles.css?v=13">
 </head>
 <body>
 
@@ -22,20 +21,30 @@
         <img src="../assets/logo.png" alt="" width="29" height="44">
         <span>granito <small>de</small> mostaza</span>
       </a>
-      <button type="button" class="theme-toggle" aria-pressed="false" aria-label="Activar modo oscuro">
-        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zM11 1h2v3h-2zM11 20h2v3h-2zM1 11h3v2H1zM20 11h3v2h-3zM4.2 5.6l1.4-1.4 2.1 2.1-1.4 1.4zM16.3 17.7l1.4-1.4 2.1 2.1-1.4 1.4zM4.2 18.4l2.1-2.1 1.4 1.4-2.1 2.1zM16.3 6.3l2.1-2.1 1.4 1.4-2.1 2.1z"/></svg>
-      </button>
+      <details class="idioma">
+        <summary aria-label="Idioma / Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></svg><span class="idioma-actual">ES</span></summary>
+        <ul class="idioma-lista">
+          <li><button type="button" data-idioma="es" lang="es">Español</button></li>
+          <li><button type="button" data-idioma="va" lang="ca-valencia">Valencià</button></li>
+          <li><button type="button" data-idioma="en" lang="en">English</button></li>
+          <li><button type="button" data-idioma="fr" lang="fr">Français</button></li>
+          <li><button type="button" data-idioma="de" lang="de">Deutsch</button></li>
+          <li><button type="button" data-idioma="it" lang="it">Italiano</button></li>
+          <li><button type="button" data-idioma="nl" lang="nl">Nederlands</button></li>
+          <li><button type="button" data-idioma="uk" lang="uk">Українська</button></li>
+          <li><button type="button" data-idioma="ar" lang="ar" dir="rtl">العربية</button></li>
+        </ul>
+      </details>
       <button class="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
         <span></span><span></span><span></span>
       </button>
       <ul class="nav-links" id="menu">
-        <li><a href="../">Inicio</a></li>
-        <li><a href="../carta/">Carta</a></li>
-        <li><a href="../#donde">Dónde estamos</a></li>
-        <li><a href="../#local">Nuestro local</a></li>
-        <li><a href="../#redes">Redes</a></li>
-        <li class="nav-aparte"><a href="./" aria-current="page">Nuestra historia</a></li>
+        <li><a href="../" data-t="inicio">Inicio</a></li>
+        <li><a href="../carta/" data-t="carta">Carta</a></li>
+        <li><a href="../#donde" data-t="donde">Dónde estamos</a></li>
+        <li><a href="../#local" data-t="local">Nuestro local</a></li>
+        <li><a href="../#redes" data-t="redes">Redes</a></li>
+        <li class="nav-aparte"><a href="./" aria-current="page" data-t="historia">Nuestra historia</a></li>
       </ul>
     </nav>
   </header>
@@ -44,43 +53,43 @@
     <section class="section carta-page" id="historia">
       <div class="container">
         <header class="section-head">
-          <h1 class="band">Nuestra historia</h1>
-          <p class="script">Querido barrio…</p>
+          <h1 class="band" data-t="historia">Nuestra historia</h1>
+          <p class="script" data-t="queridoBarrio">Querido barrio…</p>
         </header>
 
         <div class="historia">
           <article class="carta-irene">
-            <p>Me presento. Soy <strong>Irene Mateo</strong>, la persona que está detrás de esta cafetería y del salón de belleza que tenéis justo al lado.</p>
-            <p>Soy una vecina más, una mujer, esposa y madre de tres hijos que hace casi tres años decidió arriesgarse y emprender en este barrio abriendo su propio salón de belleza.</p>
-            <p>A principios de este año volví a lanzarme a la piscina con un nuevo sueño: abrir <mark>una cafetería</mark>. Pensé que era algo que esta zona necesitaba, un lugar donde desayunar, almorzar, compartir un café y dar un poquito más de vida a nuestra calle.</p>
-            <p>Muchísima inversión sin apenas recursos, cuatro meses de obras, esfuerzo, baches, ilusión y también muchas lágrimas. Finalmente, el 20 de abril inauguramos <mark>Granito de Mostaza</mark>.</p>
-            <p>Tenía muchísimas expectativas, pero la realidad fue diferente a lo que había imaginado. Intenté adaptarme de todas las maneras posibles. Cambié horarios, reduje jornadas y busqué fórmulas para mantener el negocio abierto. Pero los gastos eran enormes y no conseguía que los números salieran. Mantener personal y asumir todos los costes se hizo insostenible.</p>
-            <p>Después de meses de preocupación, de ver que no entraban muchos clientes, deudas, ansiedad y mucho desgaste emocional, tuve que tomar una de las decisiones más difíciles: cerrar temporalmente por salud y porque ya no podía seguir acumulando pérdidas.</p>
-            <p>He intentado traspasar la cafetería. Muchas personas han venido a conocerla, pero, por diferentes motivos, no ha sido posible encontrar a alguien que quisiera continuar con el proyecto.</p>
-            <p class="carta-destacado">Y ahora estoy aquí otra vez.</p>
-            <p>He decidido sacar fuerzas, volver a intentarlo y abrir de nuevo, esta vez con un modelo mucho más sencillo, adaptado a mis posibilidades y atendido por mí misma.</p>
-            <p>No os voy a engañar: me da miedo volver a intentarlo. Pero también me resisto a renunciar a algo en lo que he puesto tanto trabajo y tanto corazón.</p>
-            <p>Por eso hoy quiero pediros algo muy sencillo:</p>
-            <p class="carta-grande">Dadnos una oportunidad</p>
-            <p>Si vivís cerca, venid a desayunar. Si trabajáis por la zona, parad a tomar un café. Si tenéis que haceros las uñas o el pelo, recordad que también tenemos un salón de belleza justo al lado.</p>
-            <p class="carta-caja">Los pequeños negocios necesitamos algo más que una persiana levantada: <strong>necesitamos personas que entren, consuman, nos recomienden y nos ayuden a seguir adelante.</strong></p>
-            <p class="carta-firma">Irene · Granito de Mostaza</p>
+            <p data-t="h1">Me presento. Soy <strong>Irene Mateo</strong>, la persona que está detrás de esta cafetería y del salón de belleza que tenéis justo al lado.</p>
+            <p data-t="h2">Soy una vecina más, una mujer, esposa y madre de tres hijos que hace casi tres años decidió arriesgarse y emprender en este barrio abriendo su propio salón de belleza.</p>
+            <p data-t="h3">A principios de este año volví a lanzarme a la piscina con un nuevo sueño: abrir <mark>una cafetería</mark>. Pensé que era algo que esta zona necesitaba, un lugar donde desayunar, almorzar, compartir un café y dar un poquito más de vida a nuestra calle.</p>
+            <p data-t="h4">Muchísima inversión sin apenas recursos, cuatro meses de obras, esfuerzo, baches, ilusión y también muchas lágrimas. Finalmente, el 20 de abril inauguramos <mark>Granito de Mostaza</mark>.</p>
+            <p data-t="h5">Tenía muchísimas expectativas, pero la realidad fue diferente a lo que había imaginado. Intenté adaptarme de todas las maneras posibles. Cambié horarios, reduje jornadas y busqué fórmulas para mantener el negocio abierto. Pero los gastos eran enormes y no conseguía que los números salieran. Mantener personal y asumir todos los costes se hizo insostenible.</p>
+            <p data-t="h6">Después de meses de preocupación, de ver que no entraban muchos clientes, deudas, ansiedad y mucho desgaste emocional, tuve que tomar una de las decisiones más difíciles: cerrar temporalmente por salud y porque ya no podía seguir acumulando pérdidas.</p>
+            <p data-t="h7">He intentado traspasar la cafetería. Muchas personas han venido a conocerla, pero, por diferentes motivos, no ha sido posible encontrar a alguien que quisiera continuar con el proyecto.</p>
+            <p class="carta-destacado" data-t="h8">Y ahora estoy aquí otra vez.</p>
+            <p data-t="h9">He decidido sacar fuerzas, volver a intentarlo y abrir de nuevo, esta vez con un modelo mucho más sencillo, adaptado a mis posibilidades y atendido por mí misma.</p>
+            <p data-t="h10">No os voy a engañar: me da miedo volver a intentarlo. Pero también me resisto a renunciar a algo en lo que he puesto tanto trabajo y tanto corazón.</p>
+            <p data-t="h11">Por eso hoy quiero pediros algo muy sencillo:</p>
+            <p class="carta-grande" data-t="h12">Dadnos una oportunidad</p>
+            <p data-t="h13">Si vivís cerca, venid a desayunar. Si trabajáis por la zona, parad a tomar un café. Si tenéis que haceros las uñas o el pelo, recordad que también tenemos un salón de belleza justo al lado.</p>
+            <p class="carta-caja" data-t="h14">Los pequeños negocios necesitamos algo más que una persiana levantada: <strong>necesitamos personas que entren, consuman, nos recomienden y nos ayuden a seguir adelante.</strong></p>
+            <p class="carta-firma" data-t="h15">Irene · Granito de Mostaza</p>
           </article>
 
           <figure class="historia-video">
             <video src="../assets/historia/obras.mp4" poster="../assets/historia/obras.jpg" controls playsinline preload="none"></video>
-            <figcaption>De las obras a nuestro local de hoy</figcaption>
+            <figcaption data-t="video">De las obras a nuestro local de hoy</figcaption>
           </figure>
         </div>
 
-        <p class="carta-link"><a href="../#donde" class="btn btn-ghost">Cómo llegar</a></p>
+        <p class="carta-link"><a href="../#donde" class="btn btn-ghost" data-t="comoLlegar">Cómo llegar</a></p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p class="footer-tagline">Tu lugar de encuentro en Nou Babel</p>
+      <p class="footer-tagline" data-t="lema">Tu lugar de encuentro en Nou Babel</p>
       <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Calle+Rosa+Chacel+20,+03008+Alicante" target="_blank" rel="noopener">C/ Rosa Chacel, 20, local A · 03008 Alicante</a> · <a href="tel:+34641748440">641 748 440</a></p>
       <p><small>© <span id="year">2026</span> Granito de Mostaza</small></p>
     </div>
@@ -88,6 +97,6 @@
 
   <a href="#top" class="to-top" aria-label="Volver arriba">↑</a>
 
-  <script src="../script.js?v=11"></script>
+  <script src="../script.js?v=13"></script>
 </body>
 </html>

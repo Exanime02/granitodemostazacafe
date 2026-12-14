@@ -15,7 +15,11 @@
     links.classList.toggle("open", !open);
   });
   links.addEventListener("click", function (e) { if (e.target.closest("a")) closeMenu(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    closeMenu();
+    if (menuIdioma) menuIdioma.open = false;
+  });
 
   var header = document.querySelector(".site-header");
   var toTop = document.querySelector(".to-top");
@@ -72,23 +76,44 @@
   });
 
   var root = document.documentElement;
-  var themeBtn = document.querySelector(".theme-toggle");
-  var themeMeta = document.querySelector('meta[name="theme-color"]');
-  function setTheme(dark) {
-    if (dark) root.setAttribute("data-theme", "dark");
-    else root.removeAttribute("data-theme");
-    if (themeBtn) {
-      themeBtn.setAttribute("aria-pressed", String(dark));
-      themeBtn.setAttribute("aria-label", dark ? "Volver al modo claro" : "Activar modo oscuro");
-    }
-    if (themeMeta) themeMeta.setAttribute("content", dark ? "#313338" : "#f1e3d6");
+  var menuIdioma = document.querySelector(".idioma");
+  var carpeta = document.querySelector('script[src*="script.js"]').getAttribute("src").split("script.js")[0];
+  var textos = document.querySelectorAll("[data-t]");
+  function aplicarIdioma(codigo, traduccion) {
+    textos.forEach(function (el) {
+      if (el.dataset.es == null) el.dataset.es = el.innerHTML;
+      el.innerHTML = traduccion.textos[el.dataset.t] || el.dataset.es;
+    });
+    root.lang = codigo === "va" ? "ca-valencia" : codigo;
+    root.dir = codigo === "ar" ? "rtl" : "ltr";
+    menuIdioma.querySelector(".idioma-actual").textContent = codigo === "uk" ? "UA" : codigo.toUpperCase();
+    window.cartaTraducida = traduccion.carta;
+    document.dispatchEvent(new Event("idioma"));
   }
-  setTheme(root.getAttribute("data-theme") === "dark");
-  if (themeBtn) themeBtn.addEventListener("click", function () {
-    var dark = root.getAttribute("data-theme") !== "dark";
-    setTheme(dark);
-    try { localStorage.setItem("gdm-tema", dark ? "oscuro" : "claro"); } catch (e) {}
-  });
+  var ultimoIdioma = "es";
+  function ponerIdioma(codigo) {
+    ultimoIdioma = codigo;
+    try { localStorage.setItem("gdm-idioma", codigo); } catch (e) {}
+    if (codigo === "es") return aplicarIdioma("es", { textos: {}, carta: {} });
+    fetch(carpeta + "idiomas/" + codigo + ".json", { cache: "no-cache" })
+      .then(function (r) { return r.json(); })
+      .then(function (traduccion) { if (codigo === ultimoIdioma) aplicarIdioma(codigo, traduccion); })
+      .catch(function () {});
+  }
+  if (menuIdioma) {
+    menuIdioma.addEventListener("click", function (e) {
+      var boton = e.target.closest("[data-idioma]");
+      if (!boton) return;
+      menuIdioma.open = false;
+      ponerIdioma(boton.dataset.idioma);
+    });
+    document.addEventListener("click", function (e) {
+      if (!menuIdioma.contains(e.target)) menuIdioma.open = false;
+    });
+    var guardado = null;
+    try { guardado = localStorage.getItem("gdm-idioma"); } catch (e) {}
+    if (guardado && guardado !== "es") ponerIdioma(guardado);
+  }
 
   var now = new Date();
 
