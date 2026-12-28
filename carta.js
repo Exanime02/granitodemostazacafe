@@ -79,7 +79,7 @@
         secciones.forEach(function (s) {
           (s.platos || []).forEach(function (p) { if (p.precio != null && !p.suplemento) todos.push(p); });
         });
-        panel.appendChild(lista(todos.slice(0, maxResumen), moneda));
+        panel.appendChild(lista(todos.slice(0, cat.resumen || maxResumen), moneda));
       } else {
         secciones.forEach(function (s) {
           if (s.titulo) panel.appendChild(crear('h3', { 'class': 'menu-section-title' }, t(s.titulo)));

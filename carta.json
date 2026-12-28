@@ -73,6 +73,7 @@
     },
     {
       "nombre": "Briochitos y montaditos",
+      "resumen": 3,
       "secciones": [
         {
           "titulo": "Briochitos",
