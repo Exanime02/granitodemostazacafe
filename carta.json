@@ -112,7 +112,7 @@
     },
     {
       "nombre": "Dulces",
-      "destacado": { "texto": "Merienda Granito: café o infusión + bollería dulce (lunes a sábado, de 17:00 a 20:00)", "precio": 3.90 },
+      "destacado": { "texto": "Merienda Granito: café o infusión + bollería dulce (lunes a viernes, de 17:00 a 20:00)", "precio": 3.90 },
       "secciones": [
         {
           "titulo": "Bendito antojo",
