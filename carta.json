@@ -29,7 +29,7 @@
             { "nombre": "Queso curado o fresco", "precio": 1.00, "suplemento": true },
             { "nombre": "Aguacate", "precio": 1.50, "suplemento": true },
             { "nombre": "Jamón serrano", "precio": 1.50, "suplemento": true },
-            { "nombre": "Huevo revuelto", "precio": 1.50, "suplemento": true },
+            { "nombre": "Huevo revuelto", "precio": 2.00, "suplemento": true },
             { "nombre": "Atún", "precio": 1.50, "suplemento": true },
             { "nombre": "Salmón ahumado", "precio": 2.00, "suplemento": true }
           ]
